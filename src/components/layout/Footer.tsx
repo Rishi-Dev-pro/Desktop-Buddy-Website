@@ -76,7 +76,7 @@ export function Footer() {
             ) : (
               <span className="inline-flex items-center gap-1.5">
                 <Github className="size-3.5" aria-hidden="true" />
-                Source hosted on GitHub
+                Source repository not yet published
               </span>
             )}
             <span>Not affiliated with Microsoft.</span>
