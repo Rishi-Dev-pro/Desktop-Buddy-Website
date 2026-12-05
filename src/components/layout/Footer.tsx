@@ -1,0 +1,88 @@
+import { Github } from "lucide-react";
+import { release } from "../../config/release";
+import { Logo } from "./Logo";
+
+const columns = [
+  {
+    title: "Product",
+    links: [
+      { label: "Companions", href: "#companions" },
+      { label: "Features", href: "#features" },
+      { label: "Showcase", href: "#showcase" },
+      { label: "Download", href: "#download" },
+    ],
+  },
+  {
+    title: "Trust",
+    links: [
+      { label: "Privacy", href: "#privacy" },
+      { label: "Local data", href: "#privacy" },
+      { label: "Activity awareness", href: "#privacy" },
+    ],
+  },
+];
+
+export function Footer() {
+  return (
+    <footer className="border-t border-line bg-paper">
+      <div className="shell py-14 md:py-16">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr] lg:gap-14">
+          <div>
+            <Logo />
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
+              Expressive little companions, useful utilities and a bit of personality for the
+              Windows desktop. Local-first, offline by design.
+            </p>
+            <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1.5 text-xs font-semibold text-ink-soft">
+              <span className="size-1.5 rounded-full bg-brand-500" aria-hidden="true" />
+              Version {release.version} · {release.status === "available" ? "Available" : "In preparation"}
+            </p>
+          </div>
+
+          {columns.map((column) => (
+            <nav key={column.title} aria-label={column.title}>
+              <h3 className="text-xs font-bold tracking-[0.16em] text-ink uppercase">
+                {column.title}
+              </h3>
+              <ul className="mt-4 space-y-2.5">
+                {column.links.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      className="text-sm text-muted transition-colors hover:text-brand-700"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+
+        <div className="mt-12 flex flex-col gap-4 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Desktop Buddy. Made for Windows desktops.</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {release.repositoryUrl ? (
+              <a
+                href={release.repositoryUrl}
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-brand-700"
+                rel="noreferrer noopener"
+                target="_blank"
+              >
+                <Github className="size-3.5" aria-hidden="true" />
+                GitHub
+              </a>
+            ) : (
+              <span className="inline-flex items-center gap-1.5">
+                <Github className="size-3.5" aria-hidden="true" />
+                Source hosted on GitHub
+              </span>
+            )}
+            <span>Not affiliated with Microsoft.</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
