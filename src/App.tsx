@@ -5,6 +5,7 @@ import { Companions } from "./components/sections/Companions";
 import { Features } from "./components/sections/Features";
 import { Privacy } from "./components/sections/Privacy";
 import { Showcase } from "./components/sections/Showcase";
+import { Developer } from "./components/sections/Developer";
 import { Download } from "./components/sections/Download";
 
 export default function App() {
@@ -23,6 +24,7 @@ export default function App() {
         <Features />
         <Privacy />
         <Showcase />
+        <Developer />
         <Download />
       </main>
       <Footer />

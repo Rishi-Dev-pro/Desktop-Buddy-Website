@@ -12,6 +12,7 @@ const links = [
   { href: "#companions", id: "companions", label: "Companions" },
   { href: "#features", id: "features", label: "Features" },
   { href: "#privacy", id: "privacy", label: "Privacy" },
+  { href: "#developer", id: "developer", label: "About" },
 ];
 
 // Showcase and download are observed too, so the nav highlight clears once the
