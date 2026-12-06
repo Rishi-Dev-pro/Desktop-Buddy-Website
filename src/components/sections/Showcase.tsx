@@ -7,6 +7,7 @@ import { AnimatedSprite } from "../ui/AnimatedSprite";
 import { Reveal } from "../ui/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 import { AppWindow } from "../showcase/AppWindow";
+import { duration, easeOut } from "../../lib/motion";
 
 const tabs = [
   { id: "desktop", label: "On your desktop" },
@@ -48,41 +49,50 @@ export function Showcase() {
           align="center"
         />
 
-        <Reveal delay={0.08}>
+        <Reveal delay={0.1}>
           <div className="mt-10 flex justify-center">
             <div
               role="tablist"
               aria-label="Product views"
-              className="flex flex-wrap justify-center gap-1 rounded-full border border-line bg-white/80 p-1.5 shadow-soft backdrop-blur"
+              className="flex flex-wrap justify-center gap-1 rounded-full border border-line bg-white/80 p-1.5 shadow-soft"
             >
-              {tabs.map((tab, index) => (
-                <button
-                  key={tab.id}
-                  ref={(element) => {
-                    tabRefs.current[index] = element;
-                  }}
-                  role="tab"
-                  id={`tab-${tab.id}`}
-                  aria-selected={active === tab.id}
-                  aria-controls={`panel-${tab.id}`}
-                  tabIndex={active === tab.id ? 0 : -1}
-                  onClick={() => setActive(tab.id)}
-                  onKeyDown={(event) => onKeyDown(event, index)}
-                  className={cn(
-                    "rounded-full px-4 py-2 text-[0.82rem] font-semibold transition-colors",
-                    active === tab.id
-                      ? "bg-ink text-white"
-                      : "text-muted hover:bg-cream hover:text-ink",
-                  )}
-                >
-                  {tab.label}
-                </button>
-              ))}
+              {tabs.map((tab, index) => {
+                const selected = active === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    ref={(element) => {
+                      tabRefs.current[index] = element;
+                    }}
+                    role="tab"
+                    id={`tab-${tab.id}`}
+                    aria-selected={selected}
+                    aria-controls={`panel-${tab.id}`}
+                    tabIndex={selected ? 0 : -1}
+                    onClick={() => setActive(tab.id)}
+                    onKeyDown={(event) => onKeyDown(event, index)}
+                    className={cn(
+                      "group relative rounded-full px-4 py-2 text-[0.82rem] font-semibold transition-colors duration-[180ms] ease-out-soft",
+                      selected ? "text-white" : "text-muted hover:text-ink",
+                    )}
+                  >
+                    {selected && (
+                      <motion.span
+                        layoutId="showcase-tab"
+                        aria-hidden="true"
+                        className="absolute inset-0 rounded-full bg-ink"
+                        transition={reduce ? { duration: 0 } : { duration: duration.ui, ease: easeOut }}
+                      />
+                    )}
+                    <span className="relative">{tab.label}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </Reveal>
 
-        <Reveal delay={0.12}>
+        <Reveal delay={0.14}>
           <div className="relative mt-8 overflow-hidden rounded-5xl border border-line bg-linear-to-b from-paper to-cream p-5 sm:p-8 lg:p-10">
             <div
               aria-hidden="true"
@@ -93,9 +103,12 @@ export function Showcase() {
               role="tabpanel"
               id={`panel-${active}`}
               aria-labelledby={`tab-${active}`}
-              initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10 }}
+              initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.32, ease: "easeOut" }}
+              transition={{
+                duration: reduce ? 0.2 : duration.panel,
+                ease: easeOut,
+              }}
               className="relative mx-auto max-w-3xl"
             >
               {active === "desktop" ? <DesktopView /> : null}
@@ -134,8 +147,8 @@ function DesktopView() {
 
       <div className="relative mt-6 flex min-h-[15rem] items-end justify-center">
         <motion.div
-          animate={reduce ? undefined : { y: [0, -7, 0] }}
-          transition={reduce ? undefined : { duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          animate={reduce ? undefined : { y: [0, -5, 0] }}
+          transition={reduce ? undefined : { duration: 7, repeat: Infinity, ease: "easeInOut" }}
           className="relative"
         >
           <div className="mb-2 rounded-2xl rounded-bl-md border border-line bg-white px-3.5 py-2 shadow-soft">
@@ -153,7 +166,7 @@ function DesktopView() {
         </motion.div>
       </div>
 
-      <div className="mt-3 flex items-center justify-between rounded-xl border border-white/70 bg-white/60 px-2 py-1.5 backdrop-blur-sm">
+      <div className="mt-3 flex items-center justify-between rounded-xl border border-white/70 bg-white/60 px-2 py-1.5">
         <div className="flex items-center gap-1.5">
           <span className="grid size-6 place-items-center rounded-md bg-brand-500/90">
             <span className="size-2.5 rounded-[3px] bg-white/90" />
@@ -296,7 +309,7 @@ function CollectionView() {
           <div
             key={character.id}
             className={cn(
-              "relative flex flex-col items-center rounded-2xl border p-3 transition-colors",
+              "relative flex flex-col items-center rounded-2xl border p-3 transition-colors duration-[240ms] ease-out-soft",
               index === 0
                 ? "border-brand-400 bg-white shadow-soft"
                 : "border-line bg-white/70 hover:border-brand-200",

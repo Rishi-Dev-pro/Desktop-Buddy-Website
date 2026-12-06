@@ -9,7 +9,7 @@ import {
   releaseNotes,
 } from "../../config/release";
 import { ButtonLink } from "../ui/Button";
-import { Reveal } from "../ui/Reveal";
+import { Reveal, Stagger, StaggerItem } from "../ui/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 
 export function Download() {
@@ -39,8 +39,8 @@ export function Download() {
           align="center"
         />
 
-        <div className="mt-12 grid gap-5 lg:grid-cols-[1.3fr_1fr]">
-          <Reveal>
+        <Stagger className="mt-12 grid gap-5 lg:grid-cols-[1.3fr_1fr]" step={0.07}>
+          <StaggerItem className="h-full">
             <div className="relative flex h-full flex-col overflow-hidden rounded-5xl border border-line bg-white p-6 shadow-soft sm:p-8">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-cream px-3 py-1 text-[0.68rem] font-bold tracking-[0.12em] text-brand-700 uppercase">
@@ -135,7 +135,7 @@ export function Download() {
                       type="button"
                       onClick={copyChecksum}
                       className={cn(
-                        "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-[0.72rem] font-semibold transition-colors",
+                        "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-[0.72rem] font-semibold transition-[background-color,border-color,color,transform] duration-[180ms] ease-out-soft active:scale-[0.98]",
                         copied
                           ? "border-green-200 bg-green-50 text-green-700"
                           : "border-line bg-white text-ink-soft hover:border-brand-200 hover:text-brand-700",
@@ -164,9 +164,9 @@ export function Download() {
                 </p>
               </div>
             </div>
-          </Reveal>
+          </StaggerItem>
 
-          <Reveal delay={0.08}>
+          <StaggerItem className="h-full">
             <div className="flex h-full flex-col rounded-5xl border border-line bg-paper p-6 sm:p-8">
               <h3 className="font-display text-[1.35rem] font-semibold text-ink">Installing it</h3>
               <ol className="mt-5 space-y-5">
@@ -188,8 +188,8 @@ export function Download() {
                 preserved.
               </p>
             </div>
-          </Reveal>
-        </div>
+          </StaggerItem>
+        </Stagger>
 
         <Reveal delay={0.1}>
           <div className="mt-5 rounded-5xl border border-line bg-white p-6 sm:p-8">

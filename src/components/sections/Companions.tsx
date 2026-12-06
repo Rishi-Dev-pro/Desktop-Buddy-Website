@@ -4,7 +4,7 @@ import { Sparkles } from "lucide-react";
 import { cn } from "../../lib/cn";
 import { characters, primaryCharacters, featuredCharacter } from "../../data/characters";
 import { AnimatedSprite } from "../ui/AnimatedSprite";
-import { Reveal } from "../ui/Reveal";
+import { Reveal, Stagger, StaggerItem } from "../ui/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 
 const animationStates = [
@@ -38,7 +38,7 @@ export function Companions() {
             description="Every buddy shares the same animation engine and personality framework, but each one has its own art, voice and way of keeping you company. Hover a card to wake it up."
             className="max-w-2xl"
           />
-          <Reveal delay={0.1}>
+          <Reveal delay={0.12}>
             <p className="max-w-xs text-sm leading-relaxed text-muted lg:text-right">
               Switch buddies any time from the tray, and your nickname, tasks and running timers
               come with you.
@@ -46,11 +46,13 @@ export function Companions() {
           </Reveal>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:gap-6">
-          {primaryCharacters.map((character, index) => (
-            <CharacterCard key={character.id} characterId={character.id} index={index} />
+        <Stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:gap-6" step={0.06}>
+          {primaryCharacters.map((character) => (
+            <StaggerItem key={character.id} className="h-full">
+              <CharacterCard characterId={character.id} />
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
 
         <FeaturedCharacter />
       </div>
@@ -60,80 +62,74 @@ export function Companions() {
 
 type CharacterCardProps = {
   characterId: string;
-  index: number;
 };
 
-function CharacterCard({ characterId, index }: CharacterCardProps) {
+function CharacterCard({ characterId }: CharacterCardProps) {
   const character = characters.find((entry) => entry.id === characterId);
   const [playing, setPlaying] = useState(false);
-  const reduce = useReducedMotion();
 
   if (!character) return null;
 
   return (
-    <Reveal delay={index * 0.06}>
-      <motion.article
-        onMouseEnter={() => setPlaying(true)}
-        onMouseLeave={() => setPlaying(false)}
-        onFocus={() => setPlaying(true)}
-        onBlur={() => setPlaying(false)}
-        whileHover={reduce ? undefined : { y: -5 }}
-        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+    <article
+      onMouseEnter={() => setPlaying(true)}
+      onMouseLeave={() => setPlaying(false)}
+      onFocus={() => setPlaying(true)}
+      onBlur={() => setPlaying(false)}
+      className={cn(
+        "group relative flex h-full flex-col overflow-hidden rounded-4xl border p-6 transition-[transform,box-shadow,border-color] duration-[280ms] ease-out-soft hover:-translate-y-1 hover:shadow-lift focus-within:shadow-lift sm:p-7",
+        character.accent.surface,
+        character.accent.border,
+      )}
+    >
+      <div
+        aria-hidden="true"
         className={cn(
-          "group relative flex h-full flex-col overflow-hidden rounded-4xl border p-6 transition-shadow duration-300 hover:shadow-lift sm:p-7",
-          character.accent.surface,
-          character.accent.border,
+          "pointer-events-none absolute -top-24 -right-20 size-64 rounded-full bg-linear-to-b to-transparent opacity-55 blur-2xl",
+          character.accent.glow,
         )}
-      >
-        <div
+      />
+
+      <div className="relative flex items-start justify-between gap-4">
+        <div>
+          <h3 className="font-display text-[1.65rem] leading-tight font-semibold text-ink">
+            {character.name}
+          </h3>
+          <p className={cn("mt-1 text-[0.7rem] font-bold tracking-[0.14em] uppercase", character.accent.text)}>
+            {character.species}
+          </p>
+        </div>
+        <span
           aria-hidden="true"
-          className={cn(
-            "pointer-events-none absolute -top-24 -right-20 size-64 rounded-full bg-linear-to-b to-transparent opacity-70 blur-2xl",
-            character.accent.glow,
-          )}
+          className={cn("mt-1.5 size-2.5 rounded-full", character.accent.dot)}
         />
+      </div>
 
-        <div className="relative flex items-start justify-between gap-4">
-          <div>
-            <h3 className="font-display text-[1.65rem] leading-tight font-semibold text-ink">
-              {character.name}
-            </h3>
-            <p className={cn("mt-1 text-[0.7rem] font-bold tracking-[0.14em] uppercase", character.accent.text)}>
-              {character.species}
-            </p>
-          </div>
-          <span
-            aria-hidden="true"
-            className={cn("mt-1.5 size-2.5 rounded-full", character.accent.dot)}
-          />
-        </div>
+      <div className="relative my-5 flex flex-1 items-center justify-center">
+        <AnimatedSprite
+          characterId={character.id}
+          frames={character.idleFrames}
+          frameMs={character.idleFrameMs}
+          playing={playing}
+          alt={`${character.name}, ${character.species.toLowerCase()} companion from Desktop Buddy`}
+          size={192}
+          className="h-40 w-40 drop-shadow-[0_16px_20px_rgba(110,72,38,0.14)] transition-transform duration-[420ms] ease-out-soft group-hover:scale-[1.03] sm:h-44 sm:w-44"
+        />
+      </div>
 
-        <div className="relative my-5 flex flex-1 items-center justify-center">
-          <AnimatedSprite
-            characterId={character.id}
-            frames={character.idleFrames}
-            frameMs={character.idleFrameMs}
-            playing={playing}
-            alt={`${character.name}, ${character.species.toLowerCase()} companion from Desktop Buddy`}
-            size={192}
-            className="h-40 w-40 drop-shadow-[0_16px_20px_rgba(110,72,38,0.14)] transition-transform duration-500 group-hover:scale-[1.04] sm:h-44 sm:w-44"
-          />
-        </div>
+      <p className="relative text-[0.9rem] leading-relaxed text-ink-soft">{character.tagline}</p>
 
-        <p className="relative text-[0.9rem] leading-relaxed text-ink-soft">{character.tagline}</p>
-
-        <ul className="relative mt-4 flex flex-wrap gap-1.5">
-          {character.traits.map((trait) => (
-            <li
-              key={trait}
-              className="rounded-full border border-white/80 bg-white/70 px-2.5 py-1 text-[0.7rem] font-semibold text-ink-soft"
-            >
-              {trait}
-            </li>
-          ))}
-        </ul>
-      </motion.article>
-    </Reveal>
+      <ul className="relative mt-4 flex flex-wrap gap-1.5">
+        {character.traits.map((trait) => (
+          <li
+            key={trait}
+            className="rounded-full border border-white/80 bg-white/70 px-2.5 py-1 text-[0.7rem] font-semibold text-ink-soft"
+          >
+            {trait}
+          </li>
+        ))}
+      </ul>
+    </article>
   );
 }
 
@@ -142,17 +138,17 @@ function FeaturedCharacter() {
   const reduce = useReducedMotion();
 
   return (
-    <Reveal delay={0.08}>
+    <Reveal delay={0.06} className="mt-6">
       <article
         onMouseEnter={() => setPlaying(true)}
         onMouseLeave={() => setPlaying(false)}
         onFocus={() => setPlaying(true)}
         onBlur={() => setPlaying(false)}
-        className="relative mt-6 overflow-hidden rounded-5xl border border-[#f6cfdb] bg-[#fff3f7] p-7 sm:p-10"
+        className="relative overflow-hidden rounded-5xl border border-[#f6cfdb] bg-[#fff3f7] p-7 sm:p-10"
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(rgba(226,124,158,0.16)_0.8px,transparent_0.8px)] [background-size:18px_18px]"
+          className="pointer-events-none absolute inset-0 opacity-50 [background-image:radial-gradient(rgba(226,124,158,0.16)_0.8px,transparent_0.8px)] [background-size:18px_18px]"
         />
         <div
           aria-hidden="true"
@@ -196,7 +192,7 @@ function FeaturedCharacter() {
           </div>
 
           <motion.div
-            animate={reduce ? undefined : { y: [0, -8, 0] }}
+            animate={reduce ? undefined : { y: [0, -6, 0] }}
             transition={reduce ? undefined : { duration: 7, repeat: Infinity, ease: "easeInOut" }}
             className="relative flex items-center justify-center"
           >

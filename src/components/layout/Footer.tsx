@@ -22,6 +22,9 @@ const columns = [
   },
 ];
 
+const linkClass =
+  "relative w-fit text-sm text-muted transition-colors duration-[180ms] ease-out-soft hover:text-brand-700 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-[220ms] after:ease-out-soft hover:after:scale-x-100";
+
 export function Footer() {
   return (
     <footer className="border-t border-line bg-paper">
@@ -47,10 +50,7 @@ export function Footer() {
               <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => (
                   <li key={link.label}>
-                    <a
-                      href={link.href}
-                      className="text-sm text-muted transition-colors hover:text-brand-700"
-                    >
+                    <a href={link.href} className={`flex ${linkClass}`}>
                       {link.label}
                     </a>
                   </li>
@@ -66,7 +66,7 @@ export function Footer() {
             {release.repositoryUrl ? (
               <a
                 href={release.repositoryUrl}
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-brand-700"
+                className="inline-flex items-center gap-1.5 transition-colors duration-[180ms] ease-out-soft hover:text-brand-700"
                 rel="noreferrer noopener"
                 target="_blank"
               >

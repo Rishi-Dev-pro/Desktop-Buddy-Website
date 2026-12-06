@@ -1,5 +1,6 @@
 import { EyeOff, KeyboardOff, SlidersHorizontal, WifiOff, X } from "lucide-react";
-import { Reveal } from "../ui/Reveal";
+import { Reveal, Stagger, StaggerItem } from "../ui/Reveal";
+import { SectionHeading } from "../ui/SectionHeading";
 
 const pillars = [
   {
@@ -45,39 +46,37 @@ export function Privacy() {
       </div>
 
       <div className="shell relative">
-        <div className="max-w-2xl">
-          <Reveal>
-            <p className="eyebrow text-brand-300">Privacy</p>
-            <h2 className="mt-3 text-[2rem] leading-[1.08] font-semibold text-white sm:text-[2.6rem] lg:text-[3.1rem]">
+        <SectionHeading
+          eyebrow="Privacy"
+          tone="dark"
+          title={
+            <>
               Your desktop.
-              <br />
-              Your data. Nothing else.
-            </h2>
-            <p className="mt-5 text-[1.02rem] leading-relaxed text-white/70">
-              A companion should feel like company, not a subscription with a microphone. Desktop
-              Buddy was built to work without an account and without sending your day anywhere.
-            </p>
-          </Reveal>
-        </div>
+              <br /> Your data. Nothing else.
+            </>
+          }
+          description="A companion should feel like company, not a subscription with a microphone. Desktop Buddy was built to work without an account and without sending your day anywhere."
+          className="max-w-2xl"
+        />
 
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
-          {pillars.map((pillar, index) => {
+        <Stagger className="mt-12 grid gap-4 md:grid-cols-3" step={0.06}>
+          {pillars.map((pillar) => {
             const Icon = pillar.icon;
             return (
-              <Reveal key={pillar.title} delay={index * 0.07} className="h-full">
-                <div className="flex h-full flex-col rounded-3xl border border-white/10 bg-white/[0.045] p-6 backdrop-blur-sm transition-colors duration-300 hover:border-brand-400/40 hover:bg-white/[0.07]">
+              <StaggerItem key={pillar.title} className="h-full">
+                <div className="flex h-full flex-col rounded-3xl border border-white/10 bg-white/[0.045] p-6 transition-colors duration-[240ms] ease-out-soft hover:border-brand-400/40 hover:bg-white/[0.07]">
                   <span className="grid size-10 place-items-center rounded-2xl border border-white/10 bg-white/5 text-brand-300">
                     <Icon className="size-[1.15rem]" aria-hidden="true" />
                   </span>
                   <h3 className="mt-4 text-[1.02rem] font-bold text-white">{pillar.title}</h3>
                   <p className="mt-2 text-[0.875rem] leading-relaxed text-white/65">{pillar.copy}</p>
                 </div>
-              </Reveal>
+              </StaggerItem>
             );
           })}
-        </div>
+        </Stagger>
 
-        <Reveal delay={0.1}>
+        <Reveal delay={0.08}>
           <div className="mt-6 grid gap-6 rounded-4xl border border-white/10 bg-[#2b2621]/70 p-6 sm:p-8 md:grid-cols-2 md:gap-10">
             <div>
               <h3 className="inline-flex items-center gap-2 text-[0.72rem] font-bold tracking-[0.16em] text-white/50 uppercase">

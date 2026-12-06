@@ -43,30 +43,9 @@
   --radius-4xl: 2rem;
   --radius-5xl: 2.75rem;
 
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-float-slow: float 11s ease-in-out infinite;
-  --animate-blink: blink 4.5s ease-in-out infinite;
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -10px, 0);
-  }
-}
-
-@keyframes blink {
-  0%,
-  92%,
-  100% {
-    opacity: 1;
-  }
-  95% {
-    opacity: 0.35;
-  }
+  /* Motion: the same two curves Framer Motion uses in src/lib/motion.ts. */
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quiet: cubic-bezier(0.33, 1, 0.68, 1);
 }
 
 @layer base {
@@ -134,12 +113,25 @@
     }
   }
 
+  /* A small written note before each section title — no tracked-out caps. */
   .eyebrow {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.005em;
     color: var(--color-brand-600);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 1.35rem;
+    height: 1px;
+    flex-shrink: 0;
+    background-color: currentColor;
+    opacity: 0.5;
   }
 
   .grain {

@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
-import { cn } from "../../lib/cn";
 import { spriteFrame } from "../../data/characters";
+import { cn } from "../../lib/cn";
 
 type AnimatedSpriteProps = {
   characterId: string;
@@ -17,8 +17,11 @@ type AnimatedSpriteProps = {
 /**
  * Plays the application's real idle animation frames at the same cadence the
  * app uses. Frames are preloaded so switching never flashes an empty image.
+ *
+ * Memoised: waking one companion must not re-render every other sprite on the
+ * page while its frame index ticks.
  */
-export function AnimatedSprite({
+export const AnimatedSprite = memo(function AnimatedSprite({
   characterId,
   frames,
   frameMs,
@@ -45,9 +48,10 @@ export function AnimatedSprite({
   }, [active, frameMs, frames]);
 
   useEffect(() => {
-    for (let i = 1; i < frames; i += 1) {
+    if (frames <= 1) return;
+    for (let offset = 1; offset < frames; offset += 1) {
       const image = new Image();
-      image.src = spriteFrame(characterId, i);
+      image.src = spriteFrame(characterId, offset);
     }
   }, [characterId, frames]);
 
@@ -62,4 +66,4 @@ export function AnimatedSprite({
       className={cn("select-none object-contain", className)}
     />
   );
-}
+});

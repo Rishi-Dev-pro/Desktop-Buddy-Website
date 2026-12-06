@@ -1,17 +1,49 @@
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Crosshair } from "lucide-react";
 import { AnimatedSprite } from "../ui/AnimatedSprite";
 
+const spriteFrames = [
+  "/characters/mochi/idle/frame_001.png",
+  "/characters/mochi/idle/frame_002.png",
+  "/characters/mochi/idle/frame_003.png",
+  "/characters/mochi/idle/frame_004.png",
+];
+
 /** A composed desktop scene built from the app's own artwork and layout ideas. */
 export function HeroDesktop() {
   const reduce = useReducedMotion();
+  const [ready, setReady] = useState(false);
 
-  const float = reduce
-    ? {}
-    : {
-        animate: { y: [0, -9, 0] },
-        transition: { duration: 6.5, repeat: Infinity, ease: "easeInOut" as const },
-      };
+  // The scene idles on its own, once the artwork has actually decoded — no
+  // drifting empty space on a cold load.
+  useEffect(() => {
+    let cancelled = false;
+    const images = spriteFrames.map((src) => {
+      const image = new Image();
+      image.src = src;
+      return image;
+    });
+    void Promise.all(
+      images.map(
+        (image) =>
+          new Promise<void>((resolve) => {
+            if (image.complete) resolve();
+            else image.onload = () => resolve();
+          }),
+      ),
+    ).then(() => {
+      if (!cancelled) setReady(true);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const drift = reduce || !ready ? {} : { y: [0, -7, 0] };
+  const driftTransition = { duration: 8, repeat: Infinity, ease: "easeInOut" as const };
+  const spriteDrift = reduce || !ready ? {} : { y: [0, -4, 0] };
+  const spriteTransition = { duration: 6, repeat: Infinity, ease: "easeInOut" as const };
 
   return (
     <div className="relative mx-auto w-full max-w-[35rem]">
@@ -21,6 +53,11 @@ export function HeroDesktop() {
       />
 
       <div className="relative rounded-[2.4rem] border border-[#3a332c]/40 bg-[#2b2621] p-2 shadow-window sm:p-2.5">
+        {/* depth: a hairline highlight along the top edge of the frame */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-8 top-1 h-px bg-white/15"
+        />
         <div className="relative overflow-hidden rounded-[1.9rem] bg-linear-to-b from-[#fff7ec] via-[#ffeede] to-[#ffe0c9]">
           {/* wallpaper detail */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -32,8 +69,9 @@ export function HeroDesktop() {
           <div className="relative flex aspect-[4/3.4] flex-col justify-between p-4 sm:p-6">
             {/* focus widget */}
             <motion.div
-              {...float}
-              className="w-[10.5rem] rounded-2xl border border-white/80 bg-white/85 p-3 shadow-soft backdrop-blur-sm"
+              animate={drift}
+              transition={driftTransition}
+              className="w-[10.5rem] rounded-2xl border border-white/80 bg-white/85 p-3 shadow-soft"
             >
               <div className="flex items-center gap-1.5 text-[0.625rem] font-bold tracking-[0.12em] text-brand-600 uppercase">
                 <Crosshair className="size-3" aria-hidden="true" />
@@ -50,13 +88,13 @@ export function HeroDesktop() {
 
             {/* companion + speech */}
             <div className="relative mt-auto flex items-end justify-end pb-1">
-              <motion.div
-                initial={reduce ? undefined : { opacity: 0, scale: 0.9, y: 14 }}
-                animate={reduce ? undefined : { opacity: 1, scale: 1, y: 0 }}
-                transition={{ delay: 0.55, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                className="relative -mr-1 flex flex-col items-end sm:mr-2"
-              >
-                <div className="relative mb-1 mr-6 max-w-[11.5rem] rounded-2xl rounded-br-md border border-line bg-white px-3.5 py-2.5 shadow-soft">
+              <div className="relative -mr-1 flex flex-col items-end sm:mr-2">
+                <motion.div
+                  initial={reduce ? undefined : { opacity: 0, y: 6 }}
+                  animate={reduce ? undefined : { opacity: 1, y: 0 }}
+                  transition={{ delay: 0.95, duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+                  className="relative mb-1 mr-6 max-w-[11.5rem] rounded-2xl rounded-br-md border border-line bg-white px-3.5 py-2.5 shadow-soft"
+                >
                   <p className="text-[0.8rem] leading-snug font-medium text-ink">
                     Hi! I&apos;m Mochi. I&apos;ll keep you company.
                   </p>
@@ -64,24 +102,24 @@ export function HeroDesktop() {
                     aria-hidden="true"
                     className="absolute -bottom-1 right-6 size-3 rotate-45 border-r border-b border-line bg-white"
                   />
-                </div>
+                </motion.div>
 
-                <motion.div {...(reduce ? {} : float)}>
+                <motion.div animate={spriteDrift} transition={spriteTransition}>
                   <AnimatedSprite
                     characterId="mochi"
                     frames={4}
                     frameMs={240}
-                    playing
+                    playing={ready}
                     alt="Mochi, a small cream-coloured cat companion, drawn in soft pastel colours"
                     size={188}
                     className="h-36 w-36 drop-shadow-[0_14px_18px_rgba(120,78,40,0.18)] sm:h-44 sm:w-44"
                   />
                 </motion.div>
-              </motion.div>
+              </div>
             </div>
 
             {/* taskbar */}
-            <div className="mt-2 flex items-center justify-between rounded-xl border border-white/70 bg-white/60 px-2 py-1.5 backdrop-blur-sm">
+            <div className="mt-2 flex items-center justify-between rounded-xl border border-white/70 bg-white/60 px-2 py-1.5">
               <div className="flex items-center gap-1.5">
                 <span className="grid size-6 place-items-center rounded-md bg-brand-500/90">
                   <span className="size-2.5 rounded-[3px] bg-white/90" />

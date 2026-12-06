@@ -2,7 +2,7 @@ import { BellRing, Crosshair, MoonStar, Upload } from "lucide-react";
 import { cn } from "../../lib/cn";
 import { features } from "../../data/features";
 import { characters } from "../../data/characters";
-import { Reveal } from "../ui/Reveal";
+import { Stagger, StaggerItem } from "../ui/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 
 const spans = [
@@ -27,31 +27,44 @@ export function Features() {
           align="center"
         />
 
-        <div className="mt-12 grid gap-4 md:grid-cols-12">
+        <Stagger className="mt-12 grid gap-4 md:grid-cols-12" step={0.045}>
           {features.map((feature, index) => {
             const Icon = feature.icon;
+            const lead = index === 0;
             return (
-              <Reveal
-                key={feature.id}
-                delay={(index % 3) * 0.05}
-                className={cn("h-full", spans[index])}
-              >
-                <article className="group flex h-full flex-col rounded-3xl border border-line bg-ivory p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-soft">
-                  <span className="grid size-10 place-items-center rounded-2xl border border-brand-100 bg-brand-50 text-brand-600">
-                    <Icon className="size-[1.15rem]" aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-4 text-[1.05rem] leading-snug font-bold text-ink">
-                    {feature.title}
-                  </h3>
-                  <p className="mt-2 text-[0.875rem] leading-relaxed text-muted">{feature.copy}</p>
+              <StaggerItem key={feature.id} className={cn("h-full", spans[index])}>
+                <article
+                  className={cn(
+                    "group flex h-full flex-col rounded-3xl border border-line p-6 transition-[transform,box-shadow,border-color] duration-[240ms] ease-out-soft hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-soft",
+                    lead
+                      ? "border-brand-100 bg-linear-to-br from-white to-brand-50/70 sm:p-7"
+                      : "bg-ivory",
+                  )}
+                >
+                  <div>
+                    <span className="grid size-10 place-items-center rounded-2xl border border-brand-100 bg-brand-50 text-brand-600 transition-[background-color,border-color,color] duration-[240ms] ease-out-soft group-hover:border-brand-200 group-hover:bg-brand-100 group-hover:text-brand-700">
+                      <Icon className="size-[1.15rem]" aria-hidden="true" />
+                    </span>
+                    <h3
+                      className={cn(
+                        "mt-4 leading-snug font-bold text-ink",
+                        lead ? "max-w-[22rem] text-[1.22rem]" : "text-[1.05rem]",
+                      )}
+                    >
+                      {feature.title}
+                    </h3>
+                    <p className="mt-2 max-w-[34rem] text-[0.875rem] leading-relaxed text-muted">
+                      {feature.copy}
+                    </p>
+                  </div>
                   <div className="mt-auto pt-5">
                     <Vignette id={feature.id} />
                   </div>
                 </article>
-              </Reveal>
+              </StaggerItem>
             );
           })}
-        </div>
+        </Stagger>
       </div>
     </section>
   );
