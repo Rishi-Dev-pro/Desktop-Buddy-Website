@@ -1,4 +1,5 @@
 import { EyeOff, KeyboardOff, SlidersHorizontal, WifiOff, X } from "lucide-react";
+import { release } from "../../config/release";
 import { Reveal, Stagger, StaggerItem } from "../ui/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 
@@ -110,7 +111,7 @@ export function Privacy() {
               </ul>
               <p className="mt-5 text-[0.78rem] leading-relaxed text-white/45">
                 Nothing above is a promise about future versions. This page describes how the
-                shipped {`0.1.0`} build behaves today.
+                shipped {release.version} build behaves today.
               </p>
             </div>
           </div>
