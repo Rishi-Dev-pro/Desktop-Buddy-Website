@@ -12,7 +12,8 @@
     "build": "tsc --noEmit && node scripts/verify-release.mjs && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
-    "verify:release": "node scripts/verify-release.mjs"
+    "verify:release": "node scripts/verify-release.mjs",
+    "test:release": "node --test scripts/verify-release.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.2.0",

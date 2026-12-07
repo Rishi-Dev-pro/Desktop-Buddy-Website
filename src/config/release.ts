@@ -66,6 +66,48 @@ function asCount(value: unknown): number | null {
   return typeof value === "number" && Number.isFinite(value) && value > 0 ? value : null;
 }
 
+/** Explicit allow-list for remote release URLs (mirrors scripts/verify-release.mjs). */
+const ALLOWED_RELEASE_HOSTS = new Set(["github.com"]);
+
+/**
+ * Only a site-relative `/downloads/<file>` path or HTTPS on the allow-list is
+ * ever rendered as a link, so a malformed manifest cannot inject `javascript:`,
+ * plain HTTP, or a look-alike host into the page.
+ */
+function isAllowedReleaseUrl(value: string): boolean {
+  if (value.length === 0 || /\s/.test(value) || value.includes("\\")) return false;
+  if (value.startsWith("/downloads/")) {
+    const remainder = value.slice("/downloads/".length);
+    return remainder.length > 0 && !remainder.includes("/") && !remainder.includes("..");
+  }
+  let parsed: URL;
+  try {
+    parsed = new URL(value);
+  } catch {
+    return false;
+  }
+  return (
+    parsed.protocol === "https:" &&
+    ALLOWED_RELEASE_HOSTS.has(parsed.hostname) &&
+    parsed.username === "" &&
+    parsed.password === ""
+  );
+}
+
+function asSafeUrl(value: unknown): string | null {
+  const text = asText(value);
+  return text !== null && isAllowedReleaseUrl(text) ? text : null;
+}
+
+/** A filename must be a single `.exe` basename with no separators or `..`. */
+function isSafeInstallerFilename(value: string | null): value is string {
+  return (
+    value !== null &&
+    /^[A-Za-z0-9][A-Za-z0-9._-]*\.exe$/i.test(value) &&
+    !value.includes("..")
+  );
+}
+
 function asStatus(value: unknown): ReleaseStatus {
   return value === "available" || value === "withdrawn" ? value : "preparing";
 }
@@ -81,8 +123,7 @@ export function readManifest(source: unknown): ReleaseManifest {
 
   const usable =
     version !== null &&
-    filename !== null &&
-    filename.toLowerCase().endsWith(".exe") &&
+    isSafeInstallerFilename(filename) &&
     sha256 !== null &&
     /^[a-f0-9]{64}$/.test(sha256) &&
     bytes !== null;
@@ -104,9 +145,9 @@ export function readManifest(source: unknown): ReleaseManifest {
     installerSha256: sha256,
     installedBytes: asCount(raw.installedBytes),
     host: raw.host === "remote" ? "remote" : "static",
-    downloadUrl: asText(raw.downloadUrl),
-    releaseUrl: asText(raw.releaseUrl),
-    repositoryUrl: asText(raw.repositoryUrl),
+    downloadUrl: asSafeUrl(raw.downloadUrl),
+    releaseUrl: asSafeUrl(raw.releaseUrl),
+    repositoryUrl: asSafeUrl(raw.repositoryUrl),
     codeSigned: raw.codeSigned === true,
   };
 }

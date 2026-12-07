@@ -119,14 +119,21 @@ git push origin v0.1.0        # triggers .github/workflows/release.yml
 
 The workflow runs the test suite, builds the installer on a clean
 `windows-latest` runner, attaches the installer and `SHA256SUMS.txt` to the
-release, and uploads the artefacts.
+release, and uploads the artefacts. It refuses to run unless the tag is exactly
+`v<APP_VERSION>` (`publish_release.py --check --check-tag`), so a mismatched
+tag cannot publish a release.
 
 ### 5.5 Withdraw a release
 
-Set `"status": "withdrawn"` in `release.manifest.json` and rebuild. The CTA
-disappears immediately; instructions and the previous checksum stay visible.
-Restore `"available"` (and delete the installer if it must not be served) to
-re-list it.
+```powershell
+python scripts/publish_release.py --withdraw --site ..\Desktop-Buddy-Website
+```
+
+This sets `"status": "withdrawn"`, clears `downloadUrl`, and deletes every
+`.exe` from `public/downloads/` so a deep link cannot keep serving the withdrawn
+installer. `npm run build` fails if a withdrawn (or preparing) manifest still
+ships an installer. Restore `"available"` with a fresh `publish_release.py` run
+to re-list it.
 
 ## 6. How the website discovers the release
 

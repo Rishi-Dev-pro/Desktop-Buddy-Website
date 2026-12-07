@@ -27,8 +27,10 @@ of this folder (e.g. `apps/web`) instead of `.`.
   404 instead of HTML.
 - **Download headers** — `/downloads/*` is served as
   `application/octet-stream` with `Content-Disposition: attachment` and
-  `Cache-Control: public, max-age=31536000, immutable`. Filenames are
-  versioned, so immutable caching is safe.
+  `Cache-Control: public, max-age=0, must-revalidate` (also
+  `Vercel-CDN-Cache-Control`). Rebuilding the same version must never leave a
+  client or the CDN serving stale installer bytes, so the installer is
+  revalidated (ETag/Last-Modified) instead of cached immutably.
 - **Asset caching** — `/assets/*` immutable; `/characters/*` and `/icons/*`
   for a week; `/index.html` `max-age=0, must-revalidate`.
 - **Baseline headers** — `X-Content-Type-Options: nosniff`,
@@ -81,7 +83,7 @@ Run these against the deployed origin:
 curl -sSI https://<domain>/downloads/DesktopBuddy-Setup-0.1.0-win64.exe
 
 # expect: 200, content-type: application/octet-stream,
-#         content-disposition: attachment, cache-control: public, max-age=31536000, immutable
+#         content-disposition: attachment, cache-control: public, max-age=0, must-revalidate
 #         content-length: 32971195
 
 # 2. bytes: download and hash
