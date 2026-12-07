@@ -64,6 +64,28 @@ export function isAllowedReleaseUrl(url) {
   );
 }
 
+/**
+ * Split a GitHub Release asset URL into its parts, or return null when it is
+ * not an `https://github.com/<owner>/<repo>/releases/download/<tag>/<asset>`
+ * path. This is what makes a remote download provably official rather than
+ * merely allow-listed.
+ */
+export function parseGitHubReleaseDownload(url) {
+  if (typeof url !== "string") return null;
+  let parsed;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return null;
+  }
+  if (parsed.protocol !== "https:" || parsed.hostname !== "github.com") return null;
+  const segments = parsed.pathname.split("/").filter(Boolean);
+  if (segments.length !== 6) return null;
+  const [owner, repo, releases, download, tag, asset] = segments;
+  if (!owner || !repo || releases !== "releases" || download !== "download") return null;
+  return { owner, repo, tag, asset };
+}
+
 function sha256(path) {
   return createHash("sha256").update(readFileSync(path)).digest("hex");
 }
@@ -167,6 +189,20 @@ export function verifyRelease({
     return { manifest, problems, notes };
   }
 
+  if (manifest.host === "static" && !hostedHere) {
+    fail(
+      `host is "static" but downloadUrl is not a /downloads/ path, received ${JSON.stringify(downloadUrl)}`,
+    );
+    return { manifest, problems, notes };
+  }
+
+  if (manifest.host === "remote" && hostedHere) {
+    fail(
+      `host is "remote" but downloadUrl points at this site (${JSON.stringify(downloadUrl)}); use the GitHub Release asset URL`,
+    );
+    return { manifest, problems, notes };
+  }
+
   if (!hostedHere) {
     if (!isAllowedReleaseUrl(downloadUrl)) {
       fail(
@@ -185,8 +221,54 @@ export function verifyRelease({
         `repositoryUrl must be HTTPS on the allow-list (${[...ALLOWED_RELEASE_HOSTS].join(", ")}), received ${JSON.stringify(manifest.repositoryUrl)}`,
       );
     }
+
+    // A remote download must be the official GitHub Release asset for this
+    // exact tag and filename, not merely a URL on an allow-listed host.
+    const parsedDownload = parseGitHubReleaseDownload(downloadUrl);
+    if (parsedDownload === null) {
+      fail(
+        `downloadUrl must be a GitHub Release asset URL (https://github.com/<owner>/<repo>/releases/download/<tag>/<file>), received ${JSON.stringify(downloadUrl)}`,
+      );
+    } else {
+      const repository = `https://github.com/${parsedDownload.owner}/${parsedDownload.repo}`;
+      if (parsedDownload.tag !== releaseTag) {
+        fail(
+          `downloadUrl tag (${JSON.stringify(parsedDownload.tag)}) must equal releaseTag (${JSON.stringify(releaseTag)})`,
+        );
+      }
+      if (parsedDownload.asset !== installerFilename) {
+        fail(
+          `downloadUrl asset (${JSON.stringify(parsedDownload.asset)}) must equal installerFilename (${JSON.stringify(installerFilename)})`,
+        );
+      }
+      if (manifest.releaseUrl !== `${repository}/releases/tag/${releaseTag}`) {
+        fail(
+          `releaseUrl must be ${repository}/releases/tag/${releaseTag}, received ${JSON.stringify(manifest.releaseUrl)}`,
+        );
+      }
+      if (
+        manifest.repositoryUrl !== null &&
+        manifest.repositoryUrl !== undefined &&
+        manifest.repositoryUrl !== repository
+      ) {
+        fail(
+          `repositoryUrl must be ${repository}, received ${JSON.stringify(manifest.repositoryUrl)}`,
+        );
+      }
+    }
+
+    // GitHub Releases is the canonical distribution source; a second copy in
+    // public/downloads/ would silently serve a different build from this site.
+    for (const local of hasExeFiles(downloadDir)) {
+      fail(
+        `host is "remote" but ${STATIC_PREFIX}${local} still ships a local installer; the GitHub Release asset is the canonical source`,
+      );
+    }
+
     if (problems.length === 0) {
-      note(`downloadUrl is remote (${downloadUrl}); integrity is enforced by the publish step.`);
+      note(
+        `downloadUrl is the official GitHub Release asset (${downloadUrl}); integrity is enforced by the publish step.`,
+      );
     }
     return { manifest, problems, notes };
   }

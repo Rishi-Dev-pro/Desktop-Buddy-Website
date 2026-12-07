@@ -8,6 +8,7 @@ import { after, test } from "node:test";
 import {
   isAllowedReleaseUrl,
   isSafeInstallerFilename,
+  parseGitHubReleaseDownload,
   verifyRelease,
 } from "./verify-release.mjs";
 
@@ -155,6 +156,91 @@ test("rejects a javascript: release URL (M4)", () => {
   assert.ok(problems.some((problem) => problem.includes("downloadUrl")));
 });
 
+const GITHUB_REPOSITORY = "https://github.com/Rishi-Dev-pro/Desktop-Buddy";
+const GITHUB_DOWNLOAD = `${GITHUB_REPOSITORY}/releases/download/v0.1.0/${FILENAME}`;
+
+function officialRemoteSite(manifest = {}) {
+  return {
+    exe: false,
+    manifest: {
+      host: "remote",
+      installerBytes: 33616320,
+      installerSha256: "85d712d7616967fa8531a4d8ec61de1592094ce7d3344780af86ccaf947ff623",
+      downloadUrl: GITHUB_DOWNLOAD,
+      releaseUrl: `${GITHUB_REPOSITORY}/releases/tag/v0.1.0`,
+      repositoryUrl: GITHUB_REPOSITORY,
+      ...manifest,
+    },
+  };
+}
+
+test("accepts the official GitHub Releases distribution model", () => {
+  assert.deepEqual(problemsFor(officialRemoteSite()), []);
+});
+
+test("rejects a remote download tagged for another release", () => {
+  const problems = problemsFor(
+    officialRemoteSite({
+      downloadUrl: `${GITHUB_REPOSITORY}/releases/download/v0.1.1/${FILENAME}`,
+    }),
+  );
+  assert.ok(problems.some((problem) => problem.includes("downloadUrl tag")), problems.join("\n"));
+});
+
+test("rejects a remote download for another asset filename", () => {
+  const problems = problemsFor(
+    officialRemoteSite({
+      downloadUrl: `${GITHUB_REPOSITORY}/releases/download/v0.1.0/Other-Setup-0.1.0-win64.exe`,
+    }),
+  );
+  assert.ok(
+    problems.some((problem) => problem.includes("downloadUrl asset")),
+    problems.join("\n"),
+  );
+});
+
+test("rejects a release page that does not match the download", () => {
+  const problems = problemsFor(
+    officialRemoteSite({ releaseUrl: `${GITHUB_REPOSITORY}/releases/tag/v0.0.9` }),
+  );
+  assert.ok(problems.some((problem) => problem.includes("releaseUrl")), problems.join("\n"));
+});
+
+test("rejects a remote download that is not a GitHub Release asset", () => {
+  const problems = problemsFor(
+    officialRemoteSite({ downloadUrl: `${GITHUB_REPOSITORY}/archive/refs/tags/v0.1.0.zip` }),
+  );
+  assert.ok(
+    problems.some((problem) => problem.includes("GitHub Release asset URL")),
+    problems.join("\n"),
+  );
+});
+
+test("rejects a static host pointing at a remote URL", () => {
+  const problems = problemsFor(
+    officialRemoteSite({ host: "static", downloadUrl: GITHUB_DOWNLOAD }),
+  );
+  assert.ok(problems.some((problem) => problem.includes('host is "static"')), problems.join("\n"));
+});
+
+test("rejects a remote host serving a local /downloads/ path", () => {
+  const problems = problemsFor(
+    officialRemoteSite({ downloadUrl: `/downloads/${FILENAME}` }),
+  );
+  assert.ok(problems.some((problem) => problem.includes('host is "remote"')), problems.join("\n"));
+});
+
+test("rejects a remote release that keeps a duplicate local installer", () => {
+  const problems = problemsFor({
+    ...officialRemoteSite(),
+    exe: Buffer.from("duplicate-local-copy"),
+  });
+  assert.ok(
+    problems.some((problem) => problem.includes("still ships a local installer")),
+    problems.join("\n"),
+  );
+});
+
 test("rejects a stale sibling installer", () => {
   const problems = problemsFor({
     exe: Buffer.from("current"),
@@ -195,4 +281,17 @@ test("URL and filename helpers reject malformed values", () => {
   assert.equal(isSafeInstallerFilename("../evil.exe"), false);
   assert.equal(isSafeInstallerFilename("sub/evil.exe"), false);
   assert.equal(isSafeInstallerFilename(""), false);
+
+  assert.deepEqual(parseGitHubReleaseDownload(GITHUB_DOWNLOAD), {
+    owner: "Rishi-Dev-pro",
+    repo: "Desktop-Buddy",
+    tag: "v0.1.0",
+    asset: FILENAME,
+  });
+  assert.equal(parseGitHubReleaseDownload("/downloads/installer.exe"), null);
+  assert.equal(parseGitHubReleaseDownload("https://github.com/owner/name"), null);
+  assert.equal(
+    parseGitHubReleaseDownload("http://github.com/owner/name/releases/download/v0.1.0/x.exe"),
+    null,
+  );
 });

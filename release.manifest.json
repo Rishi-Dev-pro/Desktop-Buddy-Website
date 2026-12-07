@@ -7,12 +7,12 @@
   "platform": "windows-x64",
   "platformLabel": "Windows 10 & 11 · 64-bit",
   "installerFilename": "DesktopBuddy-Setup-0.1.0-win64.exe",
-  "installerBytes": 32971195,
-  "installerSha256": "9968f1d469d8c81e6495c8357b62ea2ec0a9baaac9d94122d1c874becb641c9c",
+  "installerBytes": 33616320,
+  "installerSha256": "85d712d7616967fa8531a4d8ec61de1592094ce7d3344780af86ccaf947ff623",
   "installedBytes": 103723311,
-  "host": "static",
-  "downloadUrl": "/downloads/DesktopBuddy-Setup-0.1.0-win64.exe",
-  "releaseUrl": null,
-  "repositoryUrl": null,
+  "host": "remote",
+  "downloadUrl": "https://github.com/Rishi-Dev-pro/Desktop-Buddy/releases/download/v0.1.0/DesktopBuddy-Setup-0.1.0-win64.exe",
+  "releaseUrl": "https://github.com/Rishi-Dev-pro/Desktop-Buddy/releases/tag/v0.1.0",
+  "repositoryUrl": "https://github.com/Rishi-Dev-pro/Desktop-Buddy",
   "codeSigned": false
 }

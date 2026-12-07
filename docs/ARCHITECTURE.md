@@ -14,13 +14,15 @@ Two repositories, one product:
         │ Desktop-Buddy-Website    │        │ D-buddy (desktop app)     │
         │                          │        │                           │
         │ release.manifest.json ◄──┼────────┤ scripts/publish_release.py│
-        │ public/downloads/*.exe ◄─┼────────┤ scripts/build_windows.py  │
+        │ (URLs + size + SHA-256)  │        │ scripts/build_windows.py  │
         │                          │        │ packaging/*.iss           │
         └───────────┬──────────────┘        └───────────┬───────────────┘
                     │ git push                          │ tag → GH Actions
                     ▼                                   ▼
-              Vercel build                       GitHub Release assets
-        (verify-release → vite build)          (installer + SHA256SUMS.txt)
+              Vercel build                        GitHub Release
+        (verify-release → vite build)     (installer + SHA256SUMS.txt)
+                    │                                   ▲
+                    └──── downloadUrl links to ─────────┘
 ```
 
 ### Why not one monorepo
@@ -61,13 +63,13 @@ truth for every machine-checkable release fact.
   "platform": "windows-x64",
   "platformLabel": "Windows 10 & 11 · 64-bit",
   "installerFilename": "DesktopBuddy-Setup-0.1.0-win64.exe",
-  "installerBytes": 32971195,
+  "installerBytes": 33616320,
   "installerSha256": "<64 hex chars>",
   "installedBytes": 103723311,
-  "host": "static",               // "static" (this site) | "remote" (GitHub)
-  "downloadUrl": "/downloads/DesktopBuddy-Setup-0.1.0-win64.exe",
-  "releaseUrl": null,             // GitHub release page, when it exists
-  "repositoryUrl": null,          // shown in the footer when set
+  "host": "remote",               // "remote" (GitHub Releases) | "static" (legacy, this site)
+  "downloadUrl": "https://github.com/<owner>/<repo>/releases/download/v0.1.0/DesktopBuddy-Setup-0.1.0-win64.exe",
+  "releaseUrl": "https://github.com/<owner>/<repo>/releases/tag/v0.1.0",
+  "repositoryUrl": "https://github.com/<owner>/<repo>",
   "codeSigned": false
 }
 ```
@@ -83,9 +85,12 @@ Three layers consume it:
 2. **`src/components/sections/Download.tsx`** renders the CTA, filename, size,
    checksum, requirements and installation steps. It offers a download only when
    `downloadHref` is non-null.
-3. **`scripts/verify-release.mjs`** re-hashes the shipped installer at build
-   time and fails `npm run build` on any mismatch, missing file or stale
-   sibling `.exe` in `public/downloads/`.
+3. **`scripts/verify-release.mjs`** fails `npm run build` on any mismatch. For a
+   GitHub-hosted release it proves the download URL is the asset for this exact
+   tag and filename, that the release page and repository match, and that no
+   duplicate `.exe` is still shipped from `public/downloads/`. For a legacy
+   self-hosted release it re-hashes the local installer and rejects stale
+   siblings.
 
 `status: "withdrawn"` is the kill switch: the CTA disappears, the checksum and
 instructions stay visible for anyone who already downloaded, and no deploy of
@@ -95,29 +100,29 @@ the binary is required to withdraw it.
 
 | Option | Assessment |
 | --- | --- |
-| **A. Serve from `public/downloads/` on Vercel** | Installer is 32,971,195 bytes — comfortably under Vercel's documented 100 MB static upload limit on Hobby (1 GB on Pro) and GitHub's 100 MB per-file limit. Same-origin, so `<a download>` works, caching is ours, and there is no redirect to break. Cost: the binary lives in Git history. |
-| **B. GitHub Releases** | The better long-term home (immutable, no repo bloat, per-release notes). Not usable at integration time: neither repository has a Git remote, no release exists, and no publishing credentials are available. |
-| **C. A separate CDN/S3 host** | A third account, credential and failure mode for a 33 MB file that already fits on the platform we deploy to. Not justified. |
+| **A. Serve from `public/downloads/` on Vercel** (legacy) | The installer is ~33 MB, comfortably under Vercel's static upload limit, and same-origin `<a download>` works. Cost: the binary lives in Git history, every release bloats the repo, and a Vercel copy can silently diverge from the published build. |
+| **B. GitHub Releases — chosen** | Immutable release assets, per-release notes, checksums published alongside the binary, and no binary in the website repository. The build verifier proves the manifest points at the official asset for the exact tag and filename. |
+| **C. A separate CDN/S3 host** | A third account, credential and failure mode for a file GitHub already hosts. Not justified. |
 
-**Chosen now: A** — because it is the only option that gives visitors a real,
-verifiable download today, and it keeps the site fully static (no proxy
-function, no signed URLs).
+**Chosen: B.** The canonical installer for a release is the GitHub Release
+asset:
 
-**Supported next: B** — the pipeline already emits everything a GitHub Release
-needs (`dist/release/`), the workflow `.github/workflows/release.yml` publishes
-on tag, and switching is two flags:
-
-```bash
-python scripts/publish_release.py --host github --repository owner/name \
-  --site ../Desktop-Buddy-Website
+```text
+https://github.com/Rishi-Dev-pro/Desktop-Buddy/releases/download/v0.1.0/DesktopBuddy-Setup-0.1.0-win64.exe
 ```
 
-which rewrites `downloadUrl`/`releaseUrl`/`repositoryUrl` and sets
-`host: "remote"`. No component changes.
+`release.manifest.json` records `host: "remote"`, that `downloadUrl`, the
+matching `releaseUrl` tag page, and the `repositoryUrl`. The site renders the
+same download button, but the browser goes straight to GitHub, so there is no
+second copy to drift and no ~33 MB binary in every site deployment.
 
-Trade-off accepted with A: `.exe` files accumulate in Git history (≈33 MB per
-release). Once B is active, delete `public/downloads/*.exe` and the history
-stops growing; the site keeps working because the manifest points elsewhere.
+`public/downloads/` is intentionally empty. `verify-release.mjs` fails the
+build if a `.exe` reappears there while `host` is `"remote"`, so the two
+distribution models cannot both be active at once.
+
+`host: "static"` remains supported for local/offline verification, but is not
+used by this repository. The URL host allow-list (`https://github.com`) and the
+HTTPS-only rule apply to both models.
 
 ## 4. Boundaries
 

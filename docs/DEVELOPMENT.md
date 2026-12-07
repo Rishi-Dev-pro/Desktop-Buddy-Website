@@ -22,9 +22,10 @@ npm run build          # typecheck + verify:release + vite build
 npm run preview        # serve dist/ on 127.0.0.1:4173
 ```
 
-`npm run build` is deliberately strict: a manifest that disagrees with
-`public/downloads/*.exe` fails the build, so a broken download can't be
-deployed.
+`npm run build` is deliberately strict: a manifest whose download URL, tag,
+filename or host disagrees with the official GitHub Release fails the build, so
+a broken or unofficial download can't be deployed. The installer is not in this
+repository; `public/downloads/` stays empty.
 
 ## 3. Desktop application
 
@@ -82,28 +83,28 @@ python scripts/publish_release.py
 This builds the bundle and installer, writes `dist\release\` containing the
 installer, `SHA256SUMS.txt` and `release.manifest.json`, and prints a summary.
 
-### 5.3 Hand the release to the website
+### 5.3 Point the website at the GitHub Release
+
+Publish the GitHub Release first (section 5.4), then write the manifest:
 
 ```powershell
-python scripts/publish_release.py --skip-build --site ..\Desktop-Buddy-Website
+python scripts/publish_release.py --skip-build --host github --repository Rishi-Dev-pro/Desktop-Buddy --site ..\Desktop-Buddy-Website
 ```
 
-It copies the installer into `public\downloads\`, deletes any older `.exe`
-there, re-hashes the copy, and rewrites `release.manifest.json` with the new
-version, size, checksum, date and download URL. Then:
+This sets `host: "remote"` and writes the `downloadUrl`, `releaseUrl` and
+`repositoryUrl` for the release, plus the installer's size and SHA-256. It does
+not copy the installer. Then:
 
 ```bash
 cd ..\Desktop-Buddy-Website
 npm run verify:release
-git add public/downloads release.manifest.json src/config/release.ts
-git commit -m "Ship Desktop Buddy <version>"
 ```
 
-The download becomes live as soon as that commit is committed and pushed to
-the branch Vercel builds, because the installer and the manifest ship together
-in the same deployment.
+The site serves only metadata; the binary lives on GitHub. Do not add the
+installer back to `public/downloads/` — the build rejects a local copy while
+`host` is `"remote"`, because the two would be different distribution sources.
 
-### 5.4 Publish the GitHub Release (optional, when a remote exists)
+### 5.4 Publish the GitHub Release (canonical distribution)
 
 ```powershell
 python scripts/publish_release.py --skip-build --host github --repository owner/name --print-gh-command
