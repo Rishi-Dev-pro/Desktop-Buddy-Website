@@ -45,13 +45,10 @@ const contacts: ContactLink[] = [
 
 export function Developer() {
   return (
-    <section
-      id="developer"
-      className="relative overflow-hidden border-y border-line/70 bg-paper py-20 sm:py-24 lg:py-28"
-    >
+    <section id="developer" className="relative overflow-hidden py-20 sm:py-24 lg:py-28">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-28 right-0 size-[26rem] rounded-full bg-[radial-gradient(circle,rgba(255,214,180,0.6),transparent_68%)] blur-3xl" />
-        <div className="absolute bottom-0 -left-24 size-[22rem] rounded-full bg-[radial-gradient(circle,rgba(255,227,203,0.75),transparent_68%)] blur-3xl" />
+        <div className="absolute -top-28 right-0 size-[26rem] rounded-full bg-[radial-gradient(circle,rgba(159,220,255,0.12),transparent_68%)] blur-3xl" />
+        <div className="absolute bottom-0 -left-24 size-[22rem] rounded-full bg-[radial-gradient(circle,rgba(237,193,115,0.1),transparent_68%)] blur-3xl" />
       </div>
 
       <div className="shell relative">
@@ -64,20 +61,20 @@ export function Developer() {
 
         <div className="mt-12 grid gap-5 lg:grid-cols-[1.05fr_1fr] lg:gap-6">
           <Reveal delay={0.04} className="min-w-0">
-            <div className="relative flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-5xl border border-line bg-white p-7 shadow-soft sm:p-9">
+            <div className="night-panel-strong relative flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-5xl p-7 sm:p-9">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-16 -right-10 size-48 rounded-full bg-[radial-gradient(circle,rgba(255,201,163,0.55),transparent_70%)] blur-2xl"
+                className="pointer-events-none absolute -top-16 -right-10 size-48 rounded-full bg-[radial-gradient(circle,rgba(159,220,255,0.18),transparent_70%)] blur-2xl"
               />
               <div className="relative flex min-w-0 items-center gap-4">
                 <span
                   aria-hidden="true"
-                  className="grid size-16 shrink-0 place-items-center rounded-3xl bg-peach font-display text-[1.35rem] font-semibold tracking-tight text-brand-700 shadow-[inset_0_0_0_1px_rgba(242,107,33,0.18)] sm:size-[4.5rem] sm:text-[1.5rem]"
+                  className="grid size-16 shrink-0 place-items-center rounded-3xl border border-[#f4d18a]/30 bg-linear-to-b from-[#22355c] to-[#132241] font-display text-[1.35rem] font-semibold tracking-tight text-[#ffe2a8] shadow-[inset_0_0_0_1px_rgba(244,209,138,0.16)] sm:size-[4.5rem] sm:text-[1.5rem]"
                 >
                   RK
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[0.72rem] font-semibold tracking-[0.12em] text-brand-600 uppercase">
+                  <p className="text-[0.72rem] font-semibold tracking-[0.12em] text-[#f4d18a] uppercase">
                     {developer.role}
                   </p>
                   <p className="mt-1.5 font-display text-[1.6rem] leading-tight font-semibold text-ink sm:text-[1.85rem]">
@@ -86,13 +83,13 @@ export function Developer() {
                 </div>
               </div>
 
-              <p className="relative mt-6 text-[0.92rem] leading-relaxed text-muted">
+              <p className="relative mt-6 text-[0.92rem] leading-relaxed text-ink-soft/85">
                 Have a question, an idea for a companion, or found something that feels off? Reach
                 out directly — the same person who builds Desktop Buddy answers.
               </p>
 
-              <p className="relative mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-line bg-ivory px-3 py-1.5 text-[0.72rem] font-semibold text-ink-soft">
-                <span className="size-1.5 rounded-full bg-brand-500" aria-hidden="true" />
+              <p className="relative mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[0.72rem] font-semibold text-ink-soft">
+                <span className="size-1.5 rounded-full bg-[#f4d18a]" aria-hidden="true" />
                 Independent project
               </p>
             </div>
@@ -106,9 +103,9 @@ export function Developer() {
                   <a
                     href={contact.href}
                     {...(contact.external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
-                    className="group flex h-full items-center gap-4 rounded-3xl border border-line bg-white/85 px-5 py-4 transition-[background-color,border-color,box-shadow,transform] duration-[240ms] ease-out-soft hover:-translate-y-0.5 hover:border-brand-200 hover:bg-white hover:shadow-soft"
+                    className="night-panel group flex h-full items-center gap-4 rounded-3xl px-5 py-4 transition-[background-color,border-color,box-shadow,transform] duration-[240ms] ease-out-soft hover:-translate-y-0.5 hover:border-[#9fdcff]/30 hover:shadow-lift"
                   >
-                    <span className="grid size-10 shrink-0 place-items-center rounded-2xl border border-line bg-cream text-brand-700 transition-colors duration-[240ms] ease-out-soft group-hover:border-brand-200 group-hover:bg-brand-50">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-2xl border border-white/10 bg-white/[0.05] text-[#f4d18a] transition-colors duration-[240ms] ease-out-soft group-hover:border-[#f4d18a]/35 group-hover:bg-[#f4d18a]/[0.1]">
                       <Icon className="size-[1.05rem]" aria-hidden="true" />
                     </span>
                     <span className="min-w-0">
@@ -119,7 +116,7 @@ export function Developer() {
                         {contact.value}
                       </span>
                     </span>
-                    <span className="ml-auto text-[0.68rem] font-semibold text-muted transition-colors duration-[180ms] ease-out-soft group-hover:text-brand-700">
+                    <span className="ml-auto text-[0.68rem] font-semibold text-muted transition-colors duration-[180ms] ease-out-soft group-hover:text-[#f4d18a]">
                       {contact.external ? "Open" : "Write"}
                       <span aria-hidden="true" className="ml-1">
                         →

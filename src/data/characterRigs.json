@@ -1,0 +1,1756 @@
+{
+  "ginger": {
+    "preview": "/characters/ginger/preview.png",
+    "logicalWidth": 512,
+    "logicalHeight": 512,
+    "parts": {
+      "ground_shadow": {
+        "image": "/characters/ginger/rig/shadow.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 2,
+        "parent": "ground",
+        "pivot": [
+          256.0,
+          488.0
+        ],
+        "spritePivot": [
+          63.0,
+          17.0
+        ],
+        "width": 126,
+        "height": 34,
+        "slot": "shadow"
+      },
+      "body": {
+        "image": "/characters/ginger/rig/body.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 30,
+        "parent": "root",
+        "pivot": [
+          256.0,
+          385.0
+        ],
+        "spritePivot": [
+          83.0,
+          141.0
+        ],
+        "width": 166,
+        "height": 247,
+        "slot": "body"
+      },
+      "arm_rest_left": {
+        "image": "/characters/ginger/rig/arm_rest_left.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 31,
+        "parent": "body",
+        "pivot": [
+          204.0,
+          280.0
+        ],
+        "spritePivot": [
+          47.0,
+          -7.0
+        ],
+        "width": 43,
+        "height": 106,
+        "slot": "arm_left"
+      },
+      "arm_rest_right": {
+        "image": "/characters/ginger/rig/arm_rest_right.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 31,
+        "parent": "body",
+        "pivot": [
+          308.0,
+          280.0
+        ],
+        "spritePivot": [
+          -5.0,
+          -7.0
+        ],
+        "width": 42,
+        "height": 106,
+        "slot": "arm_right"
+      },
+      "head": {
+        "image": "/characters/ginger/rig/head.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 50,
+        "parent": "body",
+        "pivot": [
+          256.0,
+          256.0
+        ],
+        "spritePivot": [
+          132.0,
+          197.0
+        ],
+        "width": 264,
+        "height": 217,
+        "slot": "head"
+      },
+      "face_expr": {
+        "image": "/characters/ginger/rig/face_neutral.png",
+        "variants": {
+          "neutral": "/characters/ginger/rig/face_neutral.png",
+          "happy": "/characters/ginger/rig/face_happy.png",
+          "sad": "/characters/ginger/rig/face_sad.png",
+          "shy": "/characters/ginger/rig/face_shy.png",
+          "surprised": "/characters/ginger/rig/face_surprised.png",
+          "sleepy": "/characters/ginger/rig/face_sleepy.png",
+          "blink": "/characters/ginger/rig/face_blink.png",
+          "laughing": "/characters/ginger/rig/face_laughing.png",
+          "curious": "/characters/ginger/rig/face_curious.png",
+          "petting": "/characters/ginger/rig/face_petting.png",
+          "playful": "/characters/ginger/rig/face_playful.png",
+          "typing": "/characters/ginger/rig/face_typing.png"
+        },
+        "defaultVariant": "neutral",
+        "z": 58,
+        "parent": "head",
+        "pivot": [
+          256.0,
+          256.0
+        ],
+        "spritePivot": [
+          60.0,
+          104.0
+        ],
+        "width": 120,
+        "height": 96,
+        "slot": "eyes"
+      }
+    }
+  },
+  "giyu": {
+    "preview": "/characters/giyu/preview.png",
+    "logicalWidth": 512,
+    "logicalHeight": 512,
+    "parts": {
+      "ground_shadow": {
+        "image": "/characters/giyu/rig/shadow.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 2,
+        "parent": "ground",
+        "pivot": [
+          256.0,
+          488.0
+        ],
+        "spritePivot": [
+          63.0,
+          17.0
+        ],
+        "width": 126,
+        "height": 34,
+        "slot": "shadow"
+      },
+      "body": {
+        "image": "/characters/giyu/rig/body.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 30,
+        "parent": "root",
+        "pivot": [
+          256.0,
+          385.0
+        ],
+        "spritePivot": [
+          87.0,
+          145.0
+        ],
+        "width": 174,
+        "height": 251,
+        "slot": "body"
+      },
+      "arm_rest_left": {
+        "image": "/characters/giyu/rig/arm_rest_left.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 31,
+        "parent": "body",
+        "pivot": [
+          202.0,
+          278.0
+        ],
+        "spritePivot": [
+          48.0,
+          -8.0
+        ],
+        "width": 47,
+        "height": 107,
+        "slot": "arm_left"
+      },
+      "arm_rest_right": {
+        "image": "/characters/giyu/rig/arm_rest_right.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 31,
+        "parent": "body",
+        "pivot": [
+          310.0,
+          278.0
+        ],
+        "spritePivot": [
+          -2.0,
+          -7.0
+        ],
+        "width": 49,
+        "height": 108,
+        "slot": "arm_right"
+      },
+      "head": {
+        "image": "/characters/giyu/rig/head.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 50,
+        "parent": "body",
+        "pivot": [
+          256.0,
+          256.0
+        ],
+        "spritePivot": [
+          120.0,
+          197.0
+        ],
+        "width": 240,
+        "height": 213,
+        "slot": "head"
+      },
+      "face_expr": {
+        "image": "/characters/giyu/rig/face_neutral.png",
+        "variants": {
+          "neutral": "/characters/giyu/rig/face_neutral.png",
+          "happy": "/characters/giyu/rig/face_happy.png",
+          "sad": "/characters/giyu/rig/face_sad.png",
+          "shy": "/characters/giyu/rig/face_shy.png",
+          "surprised": "/characters/giyu/rig/face_surprised.png",
+          "sleepy": "/characters/giyu/rig/face_sleepy.png",
+          "blink": "/characters/giyu/rig/face_blink.png",
+          "laughing": "/characters/giyu/rig/face_laughing.png",
+          "curious": "/characters/giyu/rig/face_curious.png",
+          "petting": "/characters/giyu/rig/face_petting.png",
+          "playful": "/characters/giyu/rig/face_playful.png",
+          "typing": "/characters/giyu/rig/face_typing.png"
+        },
+        "defaultVariant": "neutral",
+        "z": 58,
+        "parent": "head",
+        "pivot": [
+          256.0,
+          256.0
+        ],
+        "spritePivot": [
+          60.0,
+          104.0
+        ],
+        "width": 120,
+        "height": 96,
+        "slot": "eyes"
+      }
+    }
+  },
+  "holly": {
+    "preview": "/characters/holly/preview.png",
+    "logicalWidth": 512,
+    "logicalHeight": 512,
+    "parts": {
+      "ground_shadow": {
+        "image": "/characters/holly/rig/shadow.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 2,
+        "parent": "ground",
+        "pivot": [
+          256.0,
+          488.0
+        ],
+        "spritePivot": [
+          63.0,
+          17.0
+        ],
+        "width": 126,
+        "height": 34,
+        "slot": "shadow"
+      },
+      "body": {
+        "image": "/characters/holly/rig/body.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 30,
+        "parent": "root",
+        "pivot": [
+          256.0,
+          385.0
+        ],
+        "spritePivot": [
+          89.0,
+          135.0
+        ],
+        "width": 178,
+        "height": 241,
+        "slot": "body"
+      },
+      "arm_rest_left": {
+        "image": "/characters/holly/rig/arm_rest_left.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 31,
+        "parent": "body",
+        "pivot": [
+          206.0,
+          282.0
+        ],
+        "spritePivot": [
+          45.0,
+          -9.0
+        ],
+        "width": 50,
+        "height": 95,
+        "slot": "arm_left"
+      },
+      "arm_rest_right": {
+        "image": "/characters/holly/rig/arm_rest_right.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 31,
+        "parent": "body",
+        "pivot": [
+          306.0,
+          282.0
+        ],
+        "spritePivot": [
+          5.0,
+          -9.0
+        ],
+        "width": 49,
+        "height": 95,
+        "slot": "arm_right"
+      },
+      "head": {
+        "image": "/characters/holly/rig/head.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 50,
+        "parent": "body",
+        "pivot": [
+          256.0,
+          256.0
+        ],
+        "spritePivot": [
+          116.0,
+          197.0
+        ],
+        "width": 231,
+        "height": 221,
+        "slot": "head"
+      },
+      "face_expr": {
+        "image": "/characters/holly/rig/face_neutral.png",
+        "variants": {
+          "neutral": "/characters/holly/rig/face_neutral.png",
+          "happy": "/characters/holly/rig/face_happy.png",
+          "sad": "/characters/holly/rig/face_sad.png",
+          "shy": "/characters/holly/rig/face_shy.png",
+          "surprised": "/characters/holly/rig/face_surprised.png",
+          "sleepy": "/characters/holly/rig/face_sleepy.png",
+          "blink": "/characters/holly/rig/face_blink.png",
+          "laughing": "/characters/holly/rig/face_laughing.png",
+          "curious": "/characters/holly/rig/face_curious.png",
+          "petting": "/characters/holly/rig/face_petting.png",
+          "playful": "/characters/holly/rig/face_playful.png",
+          "typing": "/characters/holly/rig/face_typing.png"
+        },
+        "defaultVariant": "neutral",
+        "z": 58,
+        "parent": "head",
+        "pivot": [
+          256.0,
+          256.0
+        ],
+        "spritePivot": [
+          62.0,
+          104.0
+        ],
+        "width": 124,
+        "height": 104,
+        "slot": "eyes"
+      }
+    }
+  },
+  "lumi": {
+    "preview": "/characters/lumi/preview.png",
+    "logicalWidth": 512,
+    "logicalHeight": 512,
+    "parts": {
+      "ground_shadow": {
+        "image": "/characters/lumi/rig/shadow.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 2,
+        "parent": "ground",
+        "pivot": [
+          256.0,
+          488.0
+        ],
+        "spritePivot": [
+          63.0,
+          17.0
+        ],
+        "width": 126,
+        "height": 34,
+        "slot": "shadow"
+      },
+      "back_accessory": {
+        "image": "/characters/lumi/rig/back_accessory.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 14,
+        "parent": "body",
+        "pivot": [
+          256.0,
+          305.0
+        ],
+        "spritePivot": [
+          158.0,
+          72.0
+        ],
+        "width": 316,
+        "height": 125,
+        "slot": "wings"
+      },
+      "body": {
+        "image": "/characters/lumi/rig/body.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 30,
+        "parent": "root",
+        "pivot": [
+          256.0,
+          385.0
+        ],
+        "spritePivot": [
+          118.0,
+          145.0
+        ],
+        "width": 237,
+        "height": 251,
+        "slot": "body"
+      },
+      "arm_rest_left": {
+        "image": "/characters/lumi/rig/arm_rest_left.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 31,
+        "parent": "body",
+        "pivot": [
+          208.0,
+          280.0
+        ],
+        "spritePivot": [
+          45.0,
+          7.0
+        ],
+        "width": 43,
+        "height": 127,
+        "slot": "arm_left"
+      },
+      "arm_rest_right": {
+        "image": "/characters/lumi/rig/arm_rest_right.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 31,
+        "parent": "body",
+        "pivot": [
+          304.0,
+          280.0
+        ],
+        "spritePivot": [
+          -3.0,
+          7.0
+        ],
+        "width": 43,
+        "height": 127,
+        "slot": "arm_right"
+      },
+      "head": {
+        "image": "/characters/lumi/rig/head.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 50,
+        "parent": "body",
+        "pivot": [
+          256.0,
+          256.0
+        ],
+        "spritePivot": [
+          157.0,
+          197.0
+        ],
+        "width": 315,
+        "height": 213,
+        "slot": "head"
+      },
+      "halo": {
+        "image": "/characters/lumi/rig/halo.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 86,
+        "parent": "head",
+        "pivot": [
+          256.0,
+          74.0
+        ],
+        "spritePivot": [
+          58.0,
+          15.0
+        ],
+        "width": 116,
+        "height": 39,
+        "slot": "halo"
+      },
+      "face_expr": {
+        "image": "/characters/lumi/rig/face_neutral.png",
+        "variants": {
+          "neutral": "/characters/lumi/rig/face_neutral.png",
+          "happy": "/characters/lumi/rig/face_happy.png",
+          "sad": "/characters/lumi/rig/face_sad.png",
+          "shy": "/characters/lumi/rig/face_shy.png",
+          "surprised": "/characters/lumi/rig/face_surprised.png",
+          "sleepy": "/characters/lumi/rig/face_sleepy.png",
+          "blink": "/characters/lumi/rig/face_blink.png",
+          "laughing": "/characters/lumi/rig/face_laughing.png",
+          "curious": "/characters/lumi/rig/face_curious.png",
+          "petting": "/characters/lumi/rig/face_petting.png",
+          "playful": "/characters/lumi/rig/face_playful.png",
+          "typing": "/characters/lumi/rig/face_typing.png"
+        },
+        "defaultVariant": "neutral",
+        "z": 58,
+        "parent": "head",
+        "pivot": [
+          256.0,
+          256.0
+        ],
+        "spritePivot": [
+          62.0,
+          104.0
+        ],
+        "width": 124,
+        "height": 104,
+        "slot": "eyes"
+      }
+    }
+  },
+  "minecraft_steve": {
+    "preview": "/characters/minecraft_steve/preview.png",
+    "logicalWidth": 512,
+    "logicalHeight": 512,
+    "parts": {
+      "ground_shadow": {
+        "image": "/characters/minecraft_steve/rig/shadow.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 2,
+        "parent": "ground",
+        "pivot": [
+          256.0,
+          488.0
+        ],
+        "spritePivot": [
+          63.0,
+          17.0
+        ],
+        "width": 126,
+        "height": 34,
+        "slot": "shadow"
+      },
+      "body": {
+        "image": "/characters/minecraft_steve/rig/body.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 30,
+        "parent": "root",
+        "pivot": [
+          256.0,
+          385.0
+        ],
+        "spritePivot": [
+          76.0,
+          151.0
+        ],
+        "width": 151,
+        "height": 257,
+        "slot": "body"
+      },
+      "arm_rest_left": {
+        "image": "/characters/minecraft_steve/rig/arm_rest_left.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 31,
+        "parent": "body",
+        "pivot": [
+          188.0,
+          274.0
+        ],
+        "spritePivot": [
+          52.0,
+          17.0
+        ],
+        "width": 66,
+        "height": 125,
+        "slot": "arm_left"
+      },
+      "arm_rest_right": {
+        "image": "/characters/minecraft_steve/rig/arm_rest_right.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 31,
+        "parent": "body",
+        "pivot": [
+          324.0,
+          274.0
+        ],
+        "spritePivot": [
+          14.0,
+          17.0
+        ],
+        "width": 65,
+        "height": 125,
+        "slot": "arm_right"
+      },
+      "head": {
+        "image": "/characters/minecraft_steve/rig/head.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 50,
+        "parent": "body",
+        "pivot": [
+          256.0,
+          256.0
+        ],
+        "spritePivot": [
+          107.0,
+          197.0
+        ],
+        "width": 213,
+        "height": 195,
+        "slot": "head"
+      },
+      "face_expr": {
+        "image": "/characters/minecraft_steve/rig/face_neutral.png",
+        "variants": {
+          "neutral": "/characters/minecraft_steve/rig/face_neutral.png",
+          "happy": "/characters/minecraft_steve/rig/face_happy.png",
+          "sad": "/characters/minecraft_steve/rig/face_sad.png",
+          "shy": "/characters/minecraft_steve/rig/face_shy.png",
+          "surprised": "/characters/minecraft_steve/rig/face_surprised.png",
+          "sleepy": "/characters/minecraft_steve/rig/face_sleepy.png",
+          "blink": "/characters/minecraft_steve/rig/face_blink.png",
+          "laughing": "/characters/minecraft_steve/rig/face_laughing.png",
+          "curious": "/characters/minecraft_steve/rig/face_curious.png",
+          "petting": "/characters/minecraft_steve/rig/face_petting.png",
+          "playful": "/characters/minecraft_steve/rig/face_playful.png",
+          "typing": "/characters/minecraft_steve/rig/face_typing.png"
+        },
+        "defaultVariant": "neutral",
+        "z": 58,
+        "parent": "head",
+        "pivot": [
+          256.0,
+          256.0
+        ],
+        "spritePivot": [
+          80.0,
+          114.0
+        ],
+        "width": 158,
+        "height": 106,
+        "slot": "eyes"
+      }
+    }
+  },
+  "mitsuri": {
+    "preview": "/characters/mitsuri/preview.png",
+    "logicalWidth": 512,
+    "logicalHeight": 512,
+    "parts": {
+      "ground_shadow": {
+        "image": "/characters/mitsuri/rig/shadow.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 2,
+        "parent": "ground",
+        "pivot": [
+          256.0,
+          488.0
+        ],
+        "spritePivot": [
+          63.0,
+          17.0
+        ],
+        "width": 126,
+        "height": 34,
+        "slot": "shadow"
+      },
+      "body": {
+        "image": "/characters/mitsuri/rig/body.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 30,
+        "parent": "root",
+        "pivot": [
+          256.0,
+          385.0
+        ],
+        "spritePivot": [
+          94.0,
+          139.0
+        ],
+        "width": 188,
+        "height": 245,
+        "slot": "body"
+      },
+      "arm_rest_left": {
+        "image": "/characters/mitsuri/rig/arm_rest_left.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 31,
+        "parent": "body",
+        "pivot": [
+          206.0,
+          280.0
+        ],
+        "spritePivot": [
+          50.0,
+          7.0
+        ],
+        "width": 54,
+        "height": 123,
+        "slot": "arm_left"
+      },
+      "arm_rest_right": {
+        "image": "/characters/mitsuri/rig/arm_rest_right.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 31,
+        "parent": "body",
+        "pivot": [
+          306.0,
+          280.0
+        ],
+        "spritePivot": [
+          2.0,
+          7.0
+        ],
+        "width": 51,
+        "height": 123,
+        "slot": "arm_right"
+      },
+      "head": {
+        "image": "/characters/mitsuri/rig/head.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 50,
+        "parent": "body",
+        "pivot": [
+          256.0,
+          256.0
+        ],
+        "spritePivot": [
+          108.0,
+          201.0
+        ],
+        "width": 215,
+        "height": 219,
+        "slot": "head"
+      },
+      "face_expr": {
+        "image": "/characters/mitsuri/rig/face_neutral.png",
+        "variants": {
+          "neutral": "/characters/mitsuri/rig/face_neutral.png",
+          "happy": "/characters/mitsuri/rig/face_happy.png",
+          "sad": "/characters/mitsuri/rig/face_sad.png",
+          "shy": "/characters/mitsuri/rig/face_shy.png",
+          "surprised": "/characters/mitsuri/rig/face_surprised.png",
+          "sleepy": "/characters/mitsuri/rig/face_sleepy.png",
+          "blink": "/characters/mitsuri/rig/face_blink.png",
+          "laughing": "/characters/mitsuri/rig/face_laughing.png",
+          "curious": "/characters/mitsuri/rig/face_curious.png",
+          "petting": "/characters/mitsuri/rig/face_petting.png",
+          "playful": "/characters/mitsuri/rig/face_playful.png",
+          "typing": "/characters/mitsuri/rig/face_typing.png"
+        },
+        "defaultVariant": "neutral",
+        "z": 58,
+        "parent": "head",
+        "pivot": [
+          256.0,
+          256.0
+        ],
+        "spritePivot": [
+          60.0,
+          104.0
+        ],
+        "width": 120,
+        "height": 96,
+        "slot": "eyes"
+      }
+    }
+  },
+  "nezuko": {
+    "preview": "/characters/nezuko/preview.png",
+    "logicalWidth": 512,
+    "logicalHeight": 512,
+    "parts": {
+      "ground_shadow": {
+        "image": "/characters/nezuko/rig/shadow.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 2,
+        "parent": "ground",
+        "pivot": [
+          256.0,
+          488.0
+        ],
+        "spritePivot": [
+          63.0,
+          17.0
+        ],
+        "width": 126,
+        "height": 34,
+        "slot": "shadow"
+      },
+      "hair_back": {
+        "image": "/characters/nezuko/rig/hair_back.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 12,
+        "parent": "head",
+        "pivot": [
+          256.0,
+          245.0
+        ],
+        "spritePivot": [
+          136.0,
+          48.0
+        ],
+        "width": 272,
+        "height": 99,
+        "slot": "hair_back"
+      },
+      "body": {
+        "image": "/characters/nezuko/rig/body.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 30,
+        "parent": "root",
+        "pivot": [
+          256.0,
+          385.0
+        ],
+        "spritePivot": [
+          147.0,
+          156.0
+        ],
+        "width": 293,
+        "height": 262,
+        "slot": "body"
+      },
+      "arm_rest_left": {
+        "image": "/characters/nezuko/rig/arm_rest_left.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 31,
+        "parent": "body",
+        "pivot": [
+          204.0,
+          272.0
+        ],
+        "spritePivot": [
+          44.0,
+          3.0
+        ],
+        "width": 42,
+        "height": 111,
+        "slot": "arm_left"
+      },
+      "arm_rest_right": {
+        "image": "/characters/nezuko/rig/arm_rest_right.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 31,
+        "parent": "body",
+        "pivot": [
+          308.0,
+          272.0
+        ],
+        "spritePivot": [
+          -2.0,
+          3.0
+        ],
+        "width": 43,
+        "height": 111,
+        "slot": "arm_right"
+      },
+      "head": {
+        "image": "/characters/nezuko/rig/head.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 50,
+        "parent": "body",
+        "pivot": [
+          256.0,
+          245.0
+        ],
+        "spritePivot": [
+          123.0,
+          190.0
+        ],
+        "width": 246,
+        "height": 201,
+        "slot": "head"
+      },
+      "face_expr": {
+        "image": "/characters/nezuko/rig/face_neutral.png",
+        "variants": {
+          "neutral": "/characters/nezuko/rig/face_neutral.png",
+          "happy": "/characters/nezuko/rig/face_happy.png",
+          "sad": "/characters/nezuko/rig/face_sad.png",
+          "shy": "/characters/nezuko/rig/face_shy.png",
+          "surprised": "/characters/nezuko/rig/face_surprised.png",
+          "sleepy": "/characters/nezuko/rig/face_sleepy.png",
+          "blink": "/characters/nezuko/rig/face_blink.png",
+          "laughing": "/characters/nezuko/rig/face_laughing.png",
+          "curious": "/characters/nezuko/rig/face_curious.png",
+          "petting": "/characters/nezuko/rig/face_petting.png",
+          "playful": "/characters/nezuko/rig/face_playful.png",
+          "typing": "/characters/nezuko/rig/face_typing.png"
+        },
+        "defaultVariant": "neutral",
+        "z": 58,
+        "parent": "head",
+        "pivot": [
+          256.0,
+          245.0
+        ],
+        "spritePivot": [
+          60.0,
+          93.0
+        ],
+        "width": 120,
+        "height": 96,
+        "slot": "eyes"
+      }
+    }
+  },
+  "obanai": {
+    "preview": "/characters/obanai/preview.png",
+    "logicalWidth": 512,
+    "logicalHeight": 512,
+    "parts": {
+      "ground_shadow": {
+        "image": "/characters/obanai/rig/shadow.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 2,
+        "parent": "ground",
+        "pivot": [
+          256.0,
+          488.0
+        ],
+        "spritePivot": [
+          63.0,
+          17.0
+        ],
+        "width": 126,
+        "height": 34,
+        "slot": "shadow"
+      },
+      "body": {
+        "image": "/characters/obanai/rig/body.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 30,
+        "parent": "root",
+        "pivot": [
+          256.0,
+          385.0
+        ],
+        "spritePivot": [
+          90.0,
+          135.0
+        ],
+        "width": 183,
+        "height": 241,
+        "slot": "body"
+      },
+      "arm_rest_left": {
+        "image": "/characters/obanai/rig/arm_rest_left.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 31,
+        "parent": "body",
+        "pivot": [
+          202.0,
+          282.0
+        ],
+        "spritePivot": [
+          52.0,
+          -4.0
+        ],
+        "width": 50,
+        "height": 106,
+        "slot": "arm_left"
+      },
+      "arm_rest_right": {
+        "image": "/characters/obanai/rig/arm_rest_right.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 31,
+        "parent": "body",
+        "pivot": [
+          310.0,
+          282.0
+        ],
+        "spritePivot": [
+          -3.0,
+          -5.0
+        ],
+        "width": 48,
+        "height": 105,
+        "slot": "arm_right"
+      },
+      "head": {
+        "image": "/characters/obanai/rig/head.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 50,
+        "parent": "body",
+        "pivot": [
+          256.0,
+          256.0
+        ],
+        "spritePivot": [
+          114.0,
+          197.0
+        ],
+        "width": 228,
+        "height": 223,
+        "slot": "head"
+      },
+      "face_expr": {
+        "image": "/characters/obanai/rig/face_neutral.png",
+        "variants": {
+          "neutral": "/characters/obanai/rig/face_neutral.png",
+          "happy": "/characters/obanai/rig/face_happy.png",
+          "sad": "/characters/obanai/rig/face_sad.png",
+          "shy": "/characters/obanai/rig/face_shy.png",
+          "surprised": "/characters/obanai/rig/face_surprised.png",
+          "sleepy": "/characters/obanai/rig/face_sleepy.png",
+          "blink": "/characters/obanai/rig/face_blink.png",
+          "laughing": "/characters/obanai/rig/face_laughing.png",
+          "curious": "/characters/obanai/rig/face_curious.png",
+          "petting": "/characters/obanai/rig/face_petting.png",
+          "playful": "/characters/obanai/rig/face_playful.png",
+          "typing": "/characters/obanai/rig/face_typing.png"
+        },
+        "defaultVariant": "neutral",
+        "z": 58,
+        "parent": "head",
+        "pivot": [
+          256.0,
+          256.0
+        ],
+        "spritePivot": [
+          60.0,
+          104.0
+        ],
+        "width": 120,
+        "height": 96,
+        "slot": "eyes"
+      }
+    }
+  },
+  "peppermint": {
+    "preview": "/characters/peppermint/preview.png",
+    "logicalWidth": 512,
+    "logicalHeight": 512,
+    "parts": {
+      "ground_shadow": {
+        "image": "/characters/peppermint/rig/shadow.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 2,
+        "parent": "ground",
+        "pivot": [
+          256.0,
+          488.0
+        ],
+        "spritePivot": [
+          63.0,
+          17.0
+        ],
+        "width": 126,
+        "height": 34,
+        "slot": "shadow"
+      },
+      "back_accessory": {
+        "image": "/characters/peppermint/rig/back_accessory.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 14,
+        "parent": "body",
+        "pivot": [
+          256.0,
+          305.0
+        ],
+        "spritePivot": [
+          180.0,
+          72.0
+        ],
+        "width": 359,
+        "height": 125,
+        "slot": "wings"
+      },
+      "body": {
+        "image": "/characters/peppermint/rig/body.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 30,
+        "parent": "root",
+        "pivot": [
+          256.0,
+          385.0
+        ],
+        "spritePivot": [
+          178.0,
+          145.0
+        ],
+        "width": 354,
+        "height": 251,
+        "slot": "body"
+      },
+      "arm_rest_left": {
+        "image": "/characters/peppermint/rig/arm_rest_left.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 31,
+        "parent": "body",
+        "pivot": [
+          204.0,
+          278.0
+        ],
+        "spritePivot": [
+          77.0,
+          7.0
+        ],
+        "width": 68,
+        "height": 119,
+        "slot": "arm_left"
+      },
+      "arm_rest_right": {
+        "image": "/characters/peppermint/rig/arm_rest_right.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 31,
+        "parent": "body",
+        "pivot": [
+          308.0,
+          278.0
+        ],
+        "spritePivot": [
+          -10.0,
+          7.0
+        ],
+        "width": 68,
+        "height": 119,
+        "slot": "arm_right"
+      },
+      "head": {
+        "image": "/characters/peppermint/rig/head.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 50,
+        "parent": "body",
+        "pivot": [
+          256.0,
+          256.0
+        ],
+        "spritePivot": [
+          171.0,
+          197.0
+        ],
+        "width": 342,
+        "height": 213,
+        "slot": "head"
+      },
+      "face_expr": {
+        "image": "/characters/peppermint/rig/face_neutral.png",
+        "variants": {
+          "neutral": "/characters/peppermint/rig/face_neutral.png",
+          "happy": "/characters/peppermint/rig/face_happy.png",
+          "sad": "/characters/peppermint/rig/face_sad.png",
+          "shy": "/characters/peppermint/rig/face_shy.png",
+          "surprised": "/characters/peppermint/rig/face_surprised.png",
+          "sleepy": "/characters/peppermint/rig/face_sleepy.png",
+          "blink": "/characters/peppermint/rig/face_blink.png",
+          "laughing": "/characters/peppermint/rig/face_laughing.png",
+          "curious": "/characters/peppermint/rig/face_curious.png",
+          "petting": "/characters/peppermint/rig/face_petting.png",
+          "playful": "/characters/peppermint/rig/face_playful.png",
+          "typing": "/characters/peppermint/rig/face_typing.png"
+        },
+        "defaultVariant": "neutral",
+        "z": 58,
+        "parent": "head",
+        "pivot": [
+          256.0,
+          256.0
+        ],
+        "spritePivot": [
+          60.0,
+          104.0
+        ],
+        "width": 120,
+        "height": 96,
+        "slot": "eyes"
+      }
+    }
+  },
+  "shinobu": {
+    "preview": "/characters/shinobu/preview.png",
+    "logicalWidth": 512,
+    "logicalHeight": 512,
+    "parts": {
+      "ground_shadow": {
+        "image": "/characters/shinobu/rig/shadow.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 2,
+        "parent": "ground",
+        "pivot": [
+          256.0,
+          488.0
+        ],
+        "spritePivot": [
+          63.0,
+          17.0
+        ],
+        "width": 126,
+        "height": 34,
+        "slot": "shadow"
+      },
+      "body": {
+        "image": "/characters/shinobu/rig/body.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 30,
+        "parent": "root",
+        "pivot": [
+          256.0,
+          385.0
+        ],
+        "spritePivot": [
+          88.0,
+          140.0
+        ],
+        "width": 172,
+        "height": 246,
+        "slot": "body"
+      },
+      "arm_rest_left": {
+        "image": "/characters/shinobu/rig/arm_rest_left.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 31,
+        "parent": "body",
+        "pivot": [
+          206.0,
+          280.0
+        ],
+        "spritePivot": [
+          51.0,
+          -5.0
+        ],
+        "width": 52,
+        "height": 111,
+        "slot": "arm_left"
+      },
+      "arm_rest_right": {
+        "image": "/characters/shinobu/rig/arm_rest_right.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 31,
+        "parent": "body",
+        "pivot": [
+          306.0,
+          280.0
+        ],
+        "spritePivot": [
+          0.0,
+          -6.0
+        ],
+        "width": 50,
+        "height": 110,
+        "slot": "arm_right"
+      },
+      "head": {
+        "image": "/characters/shinobu/rig/head.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 50,
+        "parent": "body",
+        "pivot": [
+          256.0,
+          256.0
+        ],
+        "spritePivot": [
+          94.0,
+          201.0
+        ],
+        "width": 187,
+        "height": 223,
+        "slot": "head"
+      },
+      "face_expr": {
+        "image": "/characters/shinobu/rig/face_neutral.png",
+        "variants": {
+          "neutral": "/characters/shinobu/rig/face_neutral.png",
+          "happy": "/characters/shinobu/rig/face_happy.png",
+          "sad": "/characters/shinobu/rig/face_sad.png",
+          "shy": "/characters/shinobu/rig/face_shy.png",
+          "surprised": "/characters/shinobu/rig/face_surprised.png",
+          "sleepy": "/characters/shinobu/rig/face_sleepy.png",
+          "blink": "/characters/shinobu/rig/face_blink.png",
+          "laughing": "/characters/shinobu/rig/face_laughing.png",
+          "curious": "/characters/shinobu/rig/face_curious.png",
+          "petting": "/characters/shinobu/rig/face_petting.png",
+          "playful": "/characters/shinobu/rig/face_playful.png",
+          "typing": "/characters/shinobu/rig/face_typing.png"
+        },
+        "defaultVariant": "neutral",
+        "z": 58,
+        "parent": "head",
+        "pivot": [
+          256.0,
+          256.0
+        ],
+        "spritePivot": [
+          60.0,
+          104.0
+        ],
+        "width": 120,
+        "height": 96,
+        "slot": "eyes"
+      }
+    }
+  },
+  "snowman": {
+    "preview": "/characters/snowman/preview.png",
+    "logicalWidth": 512,
+    "logicalHeight": 512,
+    "parts": {
+      "ground_shadow": {
+        "image": "/characters/snowman/rig/shadow.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 2,
+        "parent": "ground",
+        "pivot": [
+          256.0,
+          488.0
+        ],
+        "spritePivot": [
+          63.0,
+          17.0
+        ],
+        "width": 126,
+        "height": 34,
+        "slot": "shadow"
+      },
+      "body": {
+        "image": "/characters/snowman/rig/body.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 30,
+        "parent": "root",
+        "pivot": [
+          256.0,
+          385.0
+        ],
+        "spritePivot": [
+          95.0,
+          163.0
+        ],
+        "width": 191,
+        "height": 269,
+        "slot": "body"
+      },
+      "arm_rest_left": {
+        "image": "/characters/snowman/rig/arm_rest_left.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 31,
+        "parent": "body",
+        "pivot": [
+          196.0,
+          294.0
+        ],
+        "spritePivot": [
+          67.0,
+          22.0
+        ],
+        "width": 73,
+        "height": 119,
+        "slot": "arm_left"
+      },
+      "arm_rest_right": {
+        "image": "/characters/snowman/rig/arm_rest_right.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 31,
+        "parent": "body",
+        "pivot": [
+          316.0,
+          294.0
+        ],
+        "spritePivot": [
+          4.0,
+          22.0
+        ],
+        "width": 71,
+        "height": 119,
+        "slot": "arm_right"
+      },
+      "head": {
+        "image": "/characters/snowman/rig/head.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 50,
+        "parent": "body",
+        "pivot": [
+          256.0,
+          256.0
+        ],
+        "spritePivot": [
+          124.0,
+          197.0
+        ],
+        "width": 247,
+        "height": 191,
+        "slot": "head"
+      },
+      "face_expr": {
+        "image": "/characters/snowman/rig/face_neutral.png",
+        "variants": {
+          "neutral": "/characters/snowman/rig/face_neutral.png",
+          "happy": "/characters/snowman/rig/face_happy.png",
+          "sad": "/characters/snowman/rig/face_sad.png",
+          "shy": "/characters/snowman/rig/face_shy.png",
+          "surprised": "/characters/snowman/rig/face_surprised.png",
+          "sleepy": "/characters/snowman/rig/face_sleepy.png",
+          "blink": "/characters/snowman/rig/face_blink.png",
+          "laughing": "/characters/snowman/rig/face_laughing.png",
+          "curious": "/characters/snowman/rig/face_curious.png",
+          "petting": "/characters/snowman/rig/face_petting.png",
+          "playful": "/characters/snowman/rig/face_playful.png",
+          "typing": "/characters/snowman/rig/face_typing.png"
+        },
+        "defaultVariant": "neutral",
+        "z": 58,
+        "parent": "head",
+        "pivot": [
+          256.0,
+          256.0
+        ],
+        "spritePivot": [
+          64.0,
+          106.0
+        ],
+        "width": 126,
+        "height": 98,
+        "slot": "eyes"
+      }
+    }
+  },
+  "tanjiro": {
+    "preview": "/characters/tanjiro/preview.png",
+    "logicalWidth": 512,
+    "logicalHeight": 512,
+    "parts": {
+      "ground_shadow": {
+        "image": "/characters/tanjiro/rig/shadow.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 2,
+        "parent": "ground",
+        "pivot": [
+          256.0,
+          488.0
+        ],
+        "spritePivot": [
+          63.0,
+          17.0
+        ],
+        "width": 126,
+        "height": 34,
+        "slot": "shadow"
+      },
+      "body": {
+        "image": "/characters/tanjiro/rig/body.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 30,
+        "parent": "root",
+        "pivot": [
+          256.0,
+          385.0
+        ],
+        "spritePivot": [
+          92.0,
+          141.0
+        ],
+        "width": 183,
+        "height": 247,
+        "slot": "body"
+      },
+      "arm_rest_left": {
+        "image": "/characters/tanjiro/rig/arm_rest_left.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 31,
+        "parent": "body",
+        "pivot": [
+          204.0,
+          280.0
+        ],
+        "spritePivot": [
+          49.0,
+          -9.0
+        ],
+        "width": 46,
+        "height": 105,
+        "slot": "arm_left"
+      },
+      "arm_rest_right": {
+        "image": "/characters/tanjiro/rig/arm_rest_right.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 31,
+        "parent": "body",
+        "pivot": [
+          308.0,
+          280.0
+        ],
+        "spritePivot": [
+          -4.0,
+          -10.0
+        ],
+        "width": 44,
+        "height": 104,
+        "slot": "arm_right"
+      },
+      "head": {
+        "image": "/characters/tanjiro/rig/head.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 50,
+        "parent": "body",
+        "pivot": [
+          256.0,
+          256.0
+        ],
+        "spritePivot": [
+          109.0,
+          197.0
+        ],
+        "width": 217,
+        "height": 217,
+        "slot": "head"
+      },
+      "face_expr": {
+        "image": "/characters/tanjiro/rig/face_neutral.png",
+        "variants": {
+          "neutral": "/characters/tanjiro/rig/face_neutral.png",
+          "happy": "/characters/tanjiro/rig/face_happy.png",
+          "sad": "/characters/tanjiro/rig/face_sad.png",
+          "shy": "/characters/tanjiro/rig/face_shy.png",
+          "surprised": "/characters/tanjiro/rig/face_surprised.png",
+          "sleepy": "/characters/tanjiro/rig/face_sleepy.png",
+          "blink": "/characters/tanjiro/rig/face_blink.png",
+          "laughing": "/characters/tanjiro/rig/face_laughing.png",
+          "curious": "/characters/tanjiro/rig/face_curious.png",
+          "petting": "/characters/tanjiro/rig/face_petting.png",
+          "playful": "/characters/tanjiro/rig/face_playful.png",
+          "typing": "/characters/tanjiro/rig/face_typing.png"
+        },
+        "defaultVariant": "neutral",
+        "z": 58,
+        "parent": "head",
+        "pivot": [
+          256.0,
+          256.0
+        ],
+        "spritePivot": [
+          60.0,
+          104.0
+        ],
+        "width": 120,
+        "height": 96,
+        "slot": "eyes"
+      }
+    }
+  },
+  "yuki": {
+    "preview": "/characters/yuki/preview.png",
+    "logicalWidth": 512,
+    "logicalHeight": 512,
+    "parts": {
+      "ground_shadow": {
+        "image": "/characters/yuki/rig/shadow.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 2,
+        "parent": "ground",
+        "pivot": [
+          256.0,
+          488.0
+        ],
+        "spritePivot": [
+          63.0,
+          17.0
+        ],
+        "width": 126,
+        "height": 34,
+        "slot": "shadow"
+      },
+      "back_accessory": {
+        "image": "/characters/yuki/rig/back_accessory.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 14,
+        "parent": "body",
+        "pivot": [
+          304.0,
+          360.0
+        ],
+        "spritePivot": [
+          5.0,
+          93.0
+        ],
+        "width": 83,
+        "height": 145,
+        "slot": "tail"
+      },
+      "body": {
+        "image": "/characters/yuki/rig/body.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 30,
+        "parent": "root",
+        "pivot": [
+          256.0,
+          385.0
+        ],
+        "spritePivot": [
+          100.0,
+          146.0
+        ],
+        "width": 170,
+        "height": 252,
+        "slot": "body"
+      },
+      "arm_rest_left": {
+        "image": "/characters/yuki/rig/arm_rest_left.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 31,
+        "parent": "body",
+        "pivot": [
+          198.0,
+          280.0
+        ],
+        "spritePivot": [
+          59.0,
+          7.0
+        ],
+        "width": 62,
+        "height": 127,
+        "slot": "arm_left"
+      },
+      "arm_rest_right": {
+        "image": "/characters/yuki/rig/arm_rest_right.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 31,
+        "parent": "body",
+        "pivot": [
+          294.0,
+          280.0
+        ],
+        "spritePivot": [
+          -3.0,
+          -28.0
+        ],
+        "width": 10,
+        "height": 36,
+        "slot": "arm_right"
+      },
+      "head": {
+        "image": "/characters/yuki/rig/head.png",
+        "variants": {},
+        "defaultVariant": null,
+        "z": 50,
+        "parent": "body",
+        "pivot": [
+          237.0,
+          256.0
+        ],
+        "spritePivot": [
+          108.0,
+          197.0
+        ],
+        "width": 217,
+        "height": 217,
+        "slot": "head"
+      },
+      "face_expr": {
+        "image": "/characters/yuki/rig/face_neutral.png",
+        "variants": {
+          "neutral": "/characters/yuki/rig/face_neutral.png",
+          "happy": "/characters/yuki/rig/face_happy.png",
+          "sad": "/characters/yuki/rig/face_sad.png",
+          "shy": "/characters/yuki/rig/face_shy.png",
+          "surprised": "/characters/yuki/rig/face_surprised.png",
+          "sleepy": "/characters/yuki/rig/face_sleepy.png",
+          "blink": "/characters/yuki/rig/face_blink.png",
+          "laughing": "/characters/yuki/rig/face_laughing.png",
+          "curious": "/characters/yuki/rig/face_curious.png",
+          "petting": "/characters/yuki/rig/face_petting.png",
+          "playful": "/characters/yuki/rig/face_playful.png",
+          "typing": "/characters/yuki/rig/face_typing.png"
+        },
+        "defaultVariant": "neutral",
+        "z": 58,
+        "parent": "head",
+        "pivot": [
+          237.0,
+          256.0
+        ],
+        "spritePivot": [
+          63.0,
+          104.0
+        ],
+        "width": 142,
+        "height": 102,
+        "slot": "eyes"
+      }
+    }
+  }
+}

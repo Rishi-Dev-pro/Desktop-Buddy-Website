@@ -29,7 +29,7 @@ export function SectionHeading({
           className={cn(
             "eyebrow",
             align === "center" && "mx-auto",
-            tone === "dark" && "text-brand-300",
+            tone === "dark" && "text-[#9fdcff]",
           )}
         >
           {eyebrow}

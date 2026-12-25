@@ -9,10 +9,10 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-brand-600 text-white shadow-[0_10px_24px_-12px_rgba(201,78,18,0.75)] hover:bg-brand-700 hover:shadow-[0_14px_30px_-12px_rgba(201,78,18,0.85)]",
+    "bg-linear-to-b from-[#f7d996] to-[#e2b25c] text-[#1b1408] shadow-[0_12px_28px_-12px_rgba(237,193,115,0.65)] hover:from-[#ffe7b3] hover:to-[#edc173] hover:shadow-[0_16px_34px_-12px_rgba(237,193,115,0.8)]",
   secondary:
-    "border border-line bg-white/85 text-ink hover:border-brand-200 hover:bg-white hover:text-brand-700",
-  quiet: "text-ink-soft hover:bg-cream hover:text-ink",
+    "border border-white/15 bg-white/[0.05] text-ink hover:border-[#9fdcff]/40 hover:bg-white/[0.09] hover:text-white",
+  quiet: "text-ink-soft hover:bg-white/[0.06] hover:text-ink",
 };
 
 const sizes: Record<Size, string> = {

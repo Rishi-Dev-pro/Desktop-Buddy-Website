@@ -1,5 +1,5 @@
 import { EyeOff, KeyboardOff, SlidersHorizontal, WifiOff, X } from "lucide-react";
-import { release } from "../../config/release";
+import { christmasEdition } from "../../config/christmasEdition";
 import { Reveal, Stagger, StaggerItem } from "../ui/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 
@@ -39,11 +39,14 @@ const keptLocally = [
 
 export function Privacy() {
   return (
-    <section id="privacy" className="relative overflow-hidden bg-ink py-20 text-white sm:py-24 lg:py-28">
+    <section
+      id="privacy"
+      className="relative overflow-hidden border-y border-white/[0.06] bg-[#050b18]/85 py-20 text-white sm:py-24 lg:py-28"
+    >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-24 right-0 size-[30rem] rounded-full bg-[radial-gradient(circle,rgba(242,107,33,0.28),transparent_65%)] blur-3xl" />
-        <div className="absolute bottom-0 -left-24 size-[24rem] rounded-full bg-[radial-gradient(circle,rgba(185,178,239,0.18),transparent_65%)] blur-3xl" />
-        <div className="absolute inset-0 opacity-[0.18] [background-image:radial-gradient(rgba(255,255,255,0.35)_0.6px,transparent_0.6px)] [background-size:20px_20px]" />
+        <div className="absolute -top-24 right-0 size-[30rem] rounded-full bg-[radial-gradient(circle,rgba(159,220,255,0.14),transparent_65%)] blur-3xl" />
+        <div className="absolute bottom-0 -left-24 size-[24rem] rounded-full bg-[radial-gradient(circle,rgba(216,76,96,0.12),transparent_65%)] blur-3xl" />
+        <div className="absolute inset-0 opacity-[0.16] [background-image:radial-gradient(rgba(190,218,255,0.4)_0.6px,transparent_0.6px)] [background-size:20px_20px]" />
       </div>
 
       <div className="shell relative">
@@ -65,8 +68,8 @@ export function Privacy() {
             const Icon = pillar.icon;
             return (
               <StaggerItem key={pillar.title} className="h-full">
-                <div className="flex h-full flex-col rounded-3xl border border-white/10 bg-white/[0.045] p-6 transition-colors duration-[240ms] ease-out-soft hover:border-brand-400/40 hover:bg-white/[0.07]">
-                  <span className="grid size-10 place-items-center rounded-2xl border border-white/10 bg-white/5 text-brand-300">
+                <div className="night-panel flex h-full flex-col rounded-3xl p-6 transition-[border-color,background-color] duration-[240ms] ease-out-soft hover:border-[#9fdcff]/30">
+                  <span className="grid size-10 place-items-center rounded-2xl border border-[#9fdcff]/20 bg-[#9fdcff]/[0.07] text-[#9fdcff]">
                     <Icon className="size-[1.15rem]" aria-hidden="true" />
                   </span>
                   <h3 className="mt-4 text-[1.02rem] font-bold text-white">{pillar.title}</h3>
@@ -78,32 +81,32 @@ export function Privacy() {
         </Stagger>
 
         <Reveal delay={0.08}>
-          <div className="mt-6 grid gap-6 rounded-4xl border border-white/10 bg-[#2b2621]/70 p-6 sm:p-8 md:grid-cols-2 md:gap-10">
+          <div className="night-panel-strong mt-6 grid gap-6 rounded-4xl p-6 sm:p-8 md:grid-cols-2 md:gap-10">
             <div>
-              <h3 className="inline-flex items-center gap-2 text-[0.72rem] font-bold tracking-[0.16em] text-white/50 uppercase">
-                <KeyboardOff className="size-3.5" aria-hidden="true" />
+              <h3 className="inline-flex items-center gap-2 text-[0.72rem] font-bold tracking-[0.16em] text-white/55 uppercase">
+                <KeyboardOff className="size-3.5 text-[#f4d18a]" aria-hidden="true" />
                 Never read
               </h3>
               <ul className="mt-4 space-y-2.5">
                 {neverRead.map((entry) => (
-                  <li key={entry} className="flex items-start gap-2.5 text-[0.9rem] text-white/75">
-                    <X className="mt-0.5 size-4 shrink-0 text-brand-400" aria-hidden="true" />
+                  <li key={entry} className="flex items-start gap-2.5 text-[0.9rem] text-white/80">
+                    <X className="mt-0.5 size-4 shrink-0 text-[#ff9aa8]" aria-hidden="true" />
                     {entry}
                   </li>
                 ))}
               </ul>
             </div>
             <div>
-              <h3 className="inline-flex items-center gap-2 text-[0.72rem] font-bold tracking-[0.16em] text-white/50 uppercase">
-                <WifiOff className="size-3.5" aria-hidden="true" />
+              <h3 className="inline-flex items-center gap-2 text-[0.72rem] font-bold tracking-[0.16em] text-white/55 uppercase">
+                <WifiOff className="size-3.5 text-[#f4d18a]" aria-hidden="true" />
                 Kept on your own PC
               </h3>
               <ul className="mt-4 space-y-2.5">
                 {keptLocally.map((entry) => (
-                  <li key={entry} className="flex items-start gap-2.5 text-[0.9rem] text-white/75">
+                  <li key={entry} className="flex items-start gap-2.5 text-[0.9rem] text-white/80">
                     <span
                       aria-hidden="true"
-                      className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-brand-400"
+                      className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-[#9fdcff]"
                     />
                     {entry}
                   </li>
@@ -111,7 +114,7 @@ export function Privacy() {
               </ul>
               <p className="mt-5 text-[0.78rem] leading-relaxed text-white/45">
                 Nothing above is a promise about future versions. This page describes how the
-                shipped {release.version} build behaves today.
+                shipped v{christmasEdition.version} build behaves today.
               </p>
             </div>
           </div>
